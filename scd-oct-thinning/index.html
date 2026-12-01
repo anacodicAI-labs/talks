@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retinal Thinning AI Replication</title>
-<meta name="description" content="Re-testing a published OCT method for temporal retinal thinning in sickle cell disease on a new cohort, with a leakage-aware A/B test of evaluation protocols.">
+<meta name="description" content="Re-testing a published OCT method for temporal retinal thinning in sickle cell disease on two cohorts, with a leakage-aware A/B test of evaluation protocols and a no-model baseline.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
@@ -108,7 +108,7 @@ a{color:inherit}
   <div class="wrap">
     <div class="kicker">anacodicAI Labs · Research update</div>
     <h1>AI for retinal thinning in sickle cell disease</h1>
-    <p class="sub muted">Re-testing a published OCT method on a new cohort, and measuring how much the evaluation protocol changes the result.</p>
+    <p class="sub muted">Re-testing a published OCT method on two cohorts, and measuring how much the evaluation protocol changes the result.</p>
     <p class="meta muted">Method under test: Hoyek et al., RETINA 2026;46:179-186 · Use ↓ or swipe to move between slides</p>
   </div>
 </section>
@@ -119,9 +119,9 @@ a{color:inherit}
     <h2>The question</h2>
     <div class="grid g2">
       <div class="card"><div class="dot">?</div><h3>What was asked</h3>
-        <p class="muted">Does the published AI method detect temporal retinal thinning in children with sickle cell disease when applied to new patients and new scans?</p></div>
+        <p class="muted">Does the published AI method detect temporal retinal thinning in sickle cell disease when applied to new patients and new scans?</p></div>
       <div class="card"><div class="dot rose">✓</div><h3>What we did</h3>
-        <p class="muted">Rebuilt the method so it runs on Heidelberg screenshot exports, applied it to 38 new patients, and tested it two ways: the published way and a patient-separated way.</p></div>
+        <p class="muted">Rebuilt the method, ran it on a new cohort of 38 adults and on the original study's own cohort of 87 children, and tested each under the published protocol and under a patient-separated protocol.</p></div>
     </div>
   </div>
 </section>
@@ -133,12 +133,12 @@ a{color:inherit}
     <div class="tablewrap"><table>
       <thead><tr><th></th><th>Published study</th><th>This pipeline</th></tr></thead>
       <tbody>
-        <tr><td>Input</td><td>Raw E2E files</td><td>Screenshot exports (JPG)</td></tr>
+        <tr><td>Input</td><td>Raw E2E files</td><td>Report screenshots, and cropped B-scan exports</td></tr>
         <tr><td>Retina outline</td><td>Segmented by hand in 3D Slicer</td><td>Traced by code, with a check image per scan</td></tr>
-        <tr><td>Features</td><td>Voxel count and volume of 4 regions</td><td>Same region features, plus thickness in µm</td></tr>
+        <tr><td>Features</td><td>Voxel count and volume of 4 regions</td><td>Region features where calibration allows, plus thickness in µm</td></tr>
         <tr><td>Models</td><td>Logistic regression, KNN, random forest</td><td>Same three</td></tr>
-        <tr><td>Testing</td><td>Data duplicated, then 80/20 split of scans</td><td>Published protocol and patient-level split</td></tr>
-        <tr><td>Held-out test</td><td>None</td><td>30% of patients locked away, scored once</td></tr>
+        <tr><td>Testing</td><td>Reported with and without duplication before the 80/20 split</td><td>Four split protocols, compared directly</td></tr>
+        <tr><td>Validity check</td><td>None reported</td><td>Leak audit and shuffled-label null on every arm</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -149,28 +149,30 @@ a{color:inherit}
   <div class="wrap">
     <h2>Pipeline, step by step</h2>
     <div class="steps">
-      <div class="step"><b>1</b>Read the screenshot and crop the B-scan</div>
+      <div class="step"><b>1</b>Read the export and crop the B-scan</div>
       <div class="step"><b>2</b>Calibrate depth with the 200 µm scale bar</div>
-      <div class="step"><b>3</b>Locate the ST point from the fundus marker</div>
-      <div class="step"><b>4</b>Trace ILM and Bruch's membrane</div>
-      <div class="step"><b>5</b>Measure retinal thickness in µm</div>
-      <div class="step"><b>6</b>Compute the published 4-region features</div>
-      <div class="step"><b>7</b>Fit logistic regression, KNN, random forest</div>
-      <div class="step"><b>8</b>Evaluate under both protocols</div>
+      <div class="step"><b>3</b>Trace ILM and Bruch's membrane</div>
+      <div class="step"><b>4</b>Measure retinal thickness in µm</div>
+      <div class="step"><b>5</b>Summarise by position across the scan</div>
+      <div class="step"><b>6</b>Fit logistic regression, KNN, random forest</div>
+      <div class="step"><b>7</b>Evaluate under four split protocols</div>
+      <div class="step"><b>8</b>Audit each arm for leakage</div>
     </div>
-    <p class="note muted">Scans per eye: foveal centre, and the superotemporal (ST) point 3 mm temporal and 1 mm superior to the fovea.</p>
+    <p class="note muted">Scans per eye: the foveal centre, and the superotemporal point 3 mm temporal and 1 mm superior to the fovea.</p>
   </div>
 </section>
 
 <!-- 5 -->
 <section class="slide" id="s5">
   <div class="wrap">
-    <h2>The new cohort</h2>
-    <div class="grid g3">
-      <div class="card stat"><div class="num">38</div><p class="muted">patients with usable labelled scans (29 with an abnormal eye, 9 normal)</p></div>
-      <div class="card stat"><div class="num">249</div><p class="muted">labelled scans used in the models</p></div>
-      <div class="card stat"><div class="num">99%</div><p class="muted">of Heidelberg screenshots passed quality checks (362 of 366)</p></div>
+    <h2>Two cohorts</h2>
+    <div class="grid g2">
+      <div class="card"><span class="tag">New cohort</span><h3>38 adults, 249 labelled scans</h3>
+        <p class="muted">Report screenshots with a fundus panel. Full calibration in both directions, so the published region features can be computed.</p></div>
+      <div class="card"><span class="tag mint">Original cohort</span><h3>87 children, 344 labelled scans</h3>
+        <p class="muted">Cropped B-scan exports. Depth is calibrated per file from the scale bar; the crop removes the fundus panel, so width is not calibrated and thickness features are used.</p></div>
     </div>
+    <p class="note muted">344 of 346 images in the original cohort passed quality checks, and 362 of 366 in the new cohort.</p>
   </div>
 </section>
 
@@ -198,7 +200,7 @@ a{color:inherit}
       <div class="grid" style="gap:12px">
         <p><span class="sw" style="background:#ff5a6e"></span><b>Red</b>: top of the retina (ILM)</p>
         <p><span class="sw" style="background:#ffd84a"></span><b>Yellow</b>: Bruch's membrane</p>
-        <p><span class="sw" style="background:#e05cf0"></span><b>Magenta</b>: central 1 mm at the fovea</p>
+        <p><span class="sw" style="background:#e05cf0"></span><b>Magenta</b>: region of interest</p>
         <p><span class="sw" style="background:var(--ink)"></span><b>Lower panel</b>: thickness across the scan</p>
       </div>
       <p class="note muted">Schematic. The pipeline writes one check image per scan so graders can confirm every trace.</p>
@@ -209,14 +211,12 @@ a{color:inherit}
 <!-- 7 -->
 <section class="slide" id="s7">
   <div class="wrap">
-    <h2>Three ways to test</h2>
-    <div class="grid g3">
-      <div class="card"><span class="tag">Published protocol</span><h3>Copy, then split scans</h3>
-        <p class="muted">Every scan is duplicated before the random 80/20 split, so copies of test scans are also in training.</p></div>
-      <div class="card"><span class="tag mint">Patient-level split</span><h3>Split by patient</h3>
-        <p class="muted">All scans of a patient (both eyes, both visits) stay on one side, so the model always judges a new person.</p></div>
-      <div class="card"><span class="tag mint">Locked test set</span><h3>Final exam</h3>
-        <p class="muted">30% of patients set aside at the start and scored once, after every modelling choice was made.</p></div>
+    <h2>Why the split matters</h2>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Duplicated</span><h3>Copy, then split scans</h3>
+        <p class="muted">Every scan is duplicated before the random 80/20 split, so copies of test scans are also in training. Reported in the study as the best-performing configuration.</p></div>
+      <div class="card"><span class="tag mint">Patient-separated</span><h3>Split by patient</h3>
+        <p class="muted">All scans of a patient stay on one side of the split, so the model always judges a person it has never seen.</p></div>
     </div>
     <pre class="flow" style="margin-top:22px">copy, then split :  A1 A2 B1 B2  +  A1' A2' B1' B2'  ->  test B2 while B2' sits in training
 split by patient :  train {A, B}   test {C}         ->  C never seen in training</pre>
@@ -228,8 +228,8 @@ split by patient :  train {A, B}   test {C}         ->  C never seen in training
   <div class="wrap">
     <h2>A/B test: only the split changes</h2>
     <div class="grid g4">
-      <div class="card"><div class="dot rose">A</div><h3>Copy, then split</h3><p class="muted">The published protocol.</p></div>
-      <div class="card"><div class="dot rose">A0</div><h3>Split scans</h3><p class="muted">No copies, but a patient's other eye or visit can be in training.</p></div>
+      <div class="card"><div class="dot rose">A</div><h3>Copy, then split</h3><p class="muted">Duplication before the split.</p></div>
+      <div class="card"><div class="dot rose">A0</div><h3>Split scans</h3><p class="muted">No copies, but a patient's other eye can be in training.</p></div>
       <div class="card"><div class="dot">B</div><h3>Split patients</h3><p class="muted">Reference arm: no patient on both sides.</p></div>
       <div class="card"><div class="dot">B+</div><h3>B, balanced</h3><p class="muted">Minority class copied inside training only.</p></div>
     </div>
@@ -242,12 +242,12 @@ split by patient :  train {A, B}   test {C}         ->  C never seen in training
   <div class="wrap split">
     <div class="chart">
       <div class="legend"><span><span class="sw" style="background:var(--mint)"></span>Real labels</span><span><span class="sw" style="background:var(--rose)"></span>Shuffled labels</span></div>
-      <svg id="abchart" viewBox="0 0 600 340" role="img" aria-label="AUC by evaluation protocol, real vs shuffled labels"></svg>
+      <svg id="abchart" viewBox="0 0 600 340" role="img" aria-label="AUC by evaluation protocol, real versus shuffled labels"></svg>
     </div>
     <div>
-      <h2>Result: the leak, measured</h2>
-      <p class="muted">With the published protocol the model scores <b>0.96</b> on real labels and <b>0.97</b> on shuffled labels: it is scored on scans it has already seen. Split by patient, the score is <b>0.57</b> on real labels and 0.52 on shuffled labels.</p>
-      <p class="note muted">Mean AUC over 30 seeds (shuffled: 20). Random forest, 4 scans per patient, thickness features.</p>
+      <h2>The leak, measured</h2>
+      <p class="muted">On the original cohort, the duplicated protocol scores <b>0.98</b> on real labels and <b>0.96</b> after every label is shuffled at random. A protocol that scores 0.96 when the labels carry no information is reading copies, not disease. Split by patient, the same features give <b>0.81</b> on real labels and <b>0.51</b> on shuffled labels.</p>
+      <p class="note muted">Mean AUC over 30 seeds (shuffled: 20). Random forest, original cohort, thickness features.</p>
     </div>
   </div>
 </section>
@@ -256,42 +256,38 @@ split by patient :  train {A, B}   test {C}         ->  C never seen in training
 <section class="slide" id="s10">
   <div class="wrap">
     <div class="num big">79%</div>
-    <p style="font-size:clamp(20px,2.6vw,28px);max-width:30ch;margin-top:10px">of test scans under the published protocol have an exact copy in the training set. With a patient-level split: 0%.</p>
+    <p style="font-size:clamp(20px,2.6vw,28px);max-width:30ch;margin-top:10px">of test scans under the duplicated protocol have an exact copy in the training set. With a patient-level split: 0%.</p>
+    <p class="note muted">Under the duplicated protocol every test patient also appears in training. Under the patient split, none do.</p>
   </div>
 </section>
 
 <!-- 11 -->
 <section class="slide" id="s11">
   <div class="wrap">
-    <h2>What we found</h2>
-    <div class="grid g3">
-      <div class="card"><h3>Published numbers reproduced</h3><p class="muted">The published protocol gives AUC 0.96 on the new cohort, in line with the published table.</p></div>
-      <div class="card"><h3>Fair test is weak</h3><p class="muted">Split by patient: AUC 0.57 (0.34-0.78 across seeds). The published region features give 0.48.</p></div>
-      <div class="card"><h3>Leak confirmed</h3><p class="muted">With shuffled labels the published protocol still scores 0.97; the patient split gives 0.52.</p></div>
-      <div class="card"><h3>Best single marker</h3><p class="muted">Left-eye ST thickness: 251 vs 271 µm (abnormal vs normal), AUC 0.67.</p></div>
-      <div class="card"><h3>Fovea shows no gap</h3><p class="muted">Foveal thickness 248 vs 253 µm, AUC about 0.5.</p></div>
-      <div class="card"><h3>No overfitting</h3><p class="muted">Locked test patients score like development (AUC 0.54-0.67): the signal is weak, not memorised.</p></div>
-    </div>
+    <h2>Consistent with the study's own analysis</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Analysis</th><th>Source</th><th>AUC</th></tr></thead>
+      <tbody>
+        <tr><td>Without duplication, cross-validated</td><td>Published study</td><td>0.78</td></tr>
+        <tr><td>Patient-level split</td><td>This work, same cohort</td><td>0.81</td></tr>
+        <tr><td>With duplication</td><td>Published study, headline</td><td>1.00</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note muted">The published paper reports both configurations and states in its limitations that data duplication significantly affects performance and optimal algorithm choice. The patient-level result reported here is consistent with the study's own no-duplication analysis. The duplicated configuration is the outlier.</p>
   </div>
 </section>
 
 <!-- 12 -->
 <section class="slide" id="s12">
-  <div class="wrap">
-    <h2>Next steps</h2>
-    <div class="grid g2">
-      <div class="card"><span class="tag">Required</span>
-        <ol class="clean">
-          <li>Device ETDRS thickness export, to check traced thickness against the scanner</li>
-          <li>Complete grading by two graders, per scan location</li>
-          <li>Age, sex and genotype, as thickness changes with age in children</li>
-        </ol></div>
-      <div class="card"><span class="tag mint">Planned</span>
-        <ol class="clean">
-          <li>Patient-level evaluation of the original cohort</li>
-          <li>Cross-cohort test: train on one cohort, test on the other</li>
-          <li>Calibration and pre-specified thresholds, reported to TRIPOD+AI</li>
-        </ol></div>
+  <div class="wrap split">
+    <div>
+      <h2>A single measurement matches the model</h2>
+      <p class="muted">With no model and no training, the thinnest tenth of the superotemporal scan gives <b>AUC 0.836</b> (95% CI 0.757 to 0.901). The trained random forest on 24 features, evaluated under the same patient-level protocol, gives <b>0.812</b>.</p>
+      <p class="note muted">Patient-level bootstrap, original cohort. The temporal to nasal thickness ratio alone gives 0.796.</p>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="card stat"><div class="num" style="font-size:clamp(34px,6vw,56px)">0.84</div><p class="muted">one measured number, no model</p></div>
+      <div class="card stat"><div class="num" style="font-size:clamp(34px,6vw,56px)">0.81</div><p class="muted">random forest, 24 features</p></div>
     </div>
   </div>
 </section>
@@ -299,22 +295,78 @@ split by patient :  train {A, B}   test {C}         ->  C never seen in training
 <!-- 13 -->
 <section class="slide" id="s13">
   <div class="wrap">
+    <h2>What we found</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Duplication explains the headline</h3><p class="muted">The duplicated protocol scores 0.96 after labels are shuffled at random, so its real-label score cannot be read as detection.</p></div>
+      <div class="card"><h3>The signal is real</h3><p class="muted">Under a patient-level split the original cohort still gives AUC 0.81, with the shuffled-label check at 0.51.</p></div>
+      <div class="card"><h3>Consistent with the study</h3><p class="muted">0.81 here against 0.78 for the study's own no-duplication, cross-validated analysis.</p></div>
+      <div class="card"><h3>Model adds little</h3><p class="muted">One measured thickness value scores 0.84, matching the trained model on the same protocol.</p></div>
+      <div class="card"><h3>Weaker on the new cohort</h3><p class="muted">The adult screenshot cohort gives 0.57 under a patient-level split. Cause under investigation.</p></div>
+      <div class="card"><h3>Memorisation signature</h3><p class="muted">Under the duplicated protocol a random forest reaches 0.96 on shuffled labels while logistic regression reaches 0.58, tracking capacity to memorise rows.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14">
+  <div class="wrap split">
+    <div>
+      <h2>Likely cause, and the next change</h2>
+      <p class="muted">The published literature places sickle cell maculopathy thinning in the <b>inner retinal layers</b> of the temporal macula, driven by ischaemia of the ganglion cells and their axons. The current pipeline measures <b>total</b> retinal thickness, from the inner limiting membrane to Bruch's membrane.</p>
+      <p class="muted" style="margin-top:14px">If the signal sits in roughly the inner third of the depth, measuring all of it dilutes that signal. The next step is to trace the inner boundary as well and measure the inner complex separately. This needs no additional data.</p>
+    </div>
+    <pre class="flow">measured now        where thinning is
++--------------+    +--------------+
+| RNFL         |    | RNFL     <<< |
+| GCL + IPL    |    | GCL+IPL  <<< |
+| INL / OPL    |    | INL      <<< |
+| ONL          |    | ONL          |
+| RPE          |    | RPE          |
++--------------+    +--------------+
+ total ~300 um       ~100 um moves</pre>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15">
+  <div class="wrap">
+    <h2>Next steps</h2>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Needed from sites</span>
+        <ol class="clean">
+          <li>Device thickness export, to check traced thickness against the scanner itself</li>
+          <li>Complete grading per scan location, one column per grader</li>
+          <li>Age, sex and genotype, so thinning can be separated from age</li>
+        </ol></div>
+      <div class="card"><span class="tag mint">Planned analysis</span>
+        <ol class="clean">
+          <li>Inner retinal layer measurement on both cohorts</li>
+          <li>Matched preprocessing, then a cross-cohort test in both directions</li>
+          <li>Calibration and pre-specified thresholds, reported to TRIPOD+AI</li>
+        </ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="s16">
+  <div class="wrap">
     <h2>Takeaway</h2>
-    <p style="font-size:clamp(19px,2.3vw,24px);max-width:44ch">Duplicating data before the train/test split makes this model look near-perfect even on random labels. Clinical AI for OCT should be evaluated with patient-level splits, a locked test set and a shuffled-label check.</p>
+    <p style="font-size:clamp(19px,2.3vw,24px);max-width:48ch">Duplicating data before the train/test split makes this model score 0.96 even when every label is random. Measured properly the signal is real but smaller, and a single thickness measurement performs as well as the trained model. Clinical AI for OCT should be reported with patient-level splits, a leak audit and a shuffled-label check, alongside a no-model baseline.</p>
     <p class="note muted" style="margin-top:28px">Reference: Hoyek et al. Artificial intelligence for the detection of maculopathy in pediatric patients with sickle cell disease. RETINA 2026;46:179-186.<br>anacodicAI Labs · <a href="../">all talks</a></p>
   </div>
 </section>
 
 <div class="hud" aria-label="Slide navigation">
   <button id="prev" aria-label="Previous slide">↑</button>
-  <span id="pos">1 / 13</span>
+  <span id="pos">1 / 16</span>
   <button id="next" aria-label="Next slide">↓</button>
 </div>
 
 <script>
 (function(){
   // grouped bar chart (AUC by protocol)
-  var data=[["A: copy, split",0.96,0.97],["A0: split scans",0.67,0.64],["B: split patients",0.57,0.52],["B+: balanced",0.56,0.52]];
+  var data=[["A: copy, split",0.98,0.96],["A0: split scans",0.85,0.53],["B: split patients",0.81,0.51],["B+: balanced",0.81,0.50]];
   var svg=document.getElementById("abchart"),ns="http://www.w3.org/2000/svg";
   var W=600,H=340,L=46,R=10,T=14,B=46,ph=H-T-B,pw=W-L-R;
   function el(n,a,t){var e=document.createElementNS(ns,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);return e;}
@@ -322,7 +374,7 @@ split by patient :  train {A, B}   test {C}         ->  C never seen in training
     el("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"var(--chart-grid)","stroke-width":1});
     el("text",{x:L-8,y:y+4,"text-anchor":"end","font-size":12,fill:"var(--muted)","font-family":"Raleway,sans-serif"},(v/4).toFixed(2));}
   el("line",{x1:L,x2:W-R,y1:T+ph*0.5,y2:T+ph*0.5,stroke:"var(--muted)","stroke-dasharray":"4 4","stroke-width":1});
-  el("text",{x:L+6,y:T+ph*0.5-6,"text-anchor":"start","font-size":11,fill:"var(--muted)","font-family":"Raleway,sans-serif"},"chance 0.50");
+  el("text",{x:W-R-4,y:T+ph*0.5-6,"text-anchor":"end","font-size":11,fill:"var(--muted)","font-family":"Raleway,sans-serif"},"chance 0.50");
   var gw=pw/data.length,bw=gw*0.32;
   data.forEach(function(d,i){
     var x0=L+gw*i+gw/2;
