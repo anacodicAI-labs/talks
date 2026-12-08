@@ -1607,7 +1607,11 @@
   <div class="split" style="flex-direction:row; gap:40px; flex:1;">
     <div class="col" style="display:flex; flex-direction:column; gap:12px;">
       <p>Once outcomes are pooled, the <strong>overall quality of the evidence</strong> is rated per outcome, the same way the guideline's panel rated it. The guideline did not use GRADE, so neither do we for the comparison.</p>
-      <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+<!-- REMOVABLE NOTE (GRADE switch): delete this div once the change is settled -->
+  <div class="grade-note" style="font-size:.66em; color:#7a4a00; background:#fff7e6; border:1px solid #f5c97a; border-radius:6px; padding:6px 12px; margin:4px 0 8px;">
+    <strong>Note:</strong> earlier versions of this work rated certainty with GRADE. From December 2026 the comparison uses the guideline's own method (risk of bias, precision, consistency, directness), because the guideline itself did not use GRADE.
+  </div>
+      <div style="display:flex; flex-direction:column; gap:2px; margin-top:0;">
         <div class="grade-row g-high">
           <span class="grade-label" style="color:#334;">HIGH</span>
           <div class="grade-bar" style="background:#dde8f4;"><div class="grade-fill"></div></div>
@@ -1629,7 +1633,7 @@
           <span class="grade-tag" style="color:#667;">■□□□</span>
         </div>
       </div>
-      <div class="phase-block" style="margin-top:8px;">
+      <div class="phase-block" style="margin-top:2px;">
         <div class="phase-title">The four factors the panel used</div>
         <div class="phase-body">Risk of bias, precision, consistency and directness, as in the guideline's methods. Risk of bias uses the same tools the panel used: RoB 2 and ROBINS-I.</div>
       </div>
@@ -1643,13 +1647,13 @@
         <div class="phase-title">Recorded with its rationale</div>
         <div class="phase-body">Each domain judgement is logged with its reason, so a downgrade can be traced rather than trusted.</div>
       </div>
-      <div class="stat-row" style="margin:4px 0 0;">
+      <div class="stat-row" style="margin:0;">
         <div class="stat-box"><span class="stat-num"><span class="notyet">not yet measured</span></span><span class="stat-label">Pooled-effect agreement (p of q)</span></div>
         <div class="stat-box"><span class="stat-num">2 / 3</span><span class="stat-label">Certainty within one level of the panel</span></div>
       </div>
     </div>
   </div>
-  <div class="refs">
+    <div class="refs">
     <strong>Refs</strong>
     <span title="Manuscript in this repository">Manuscript — Methods: certainty rated after pooling</span>
     <span title="External — published guideline">Ontario 17-10 methods</span>
