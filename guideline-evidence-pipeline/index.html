@@ -624,6 +624,7 @@
   .d-fact-n { font-size:2.1em; font-weight:800; color:var(--navy); line-height:1; }
   .d-fact-t { font-size:.85em; color:#334; line-height:1.35; }
 .notyet{display:inline-block;font-size:.55em;font-weight:600;color:#64748b;background:#eef2f6;border:1px solid #cbd5e1;border-radius:4px;padding:2px 8px;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+.d-legacy{position:absolute;left:4%;right:4%;bottom:14px;font-size:.6em;color:#8a6a3a;border-top:1px dashed #e2c99a;padding-top:5px}
 </style>
 </head>
 <body>
@@ -644,9 +645,9 @@
   </p>
   <div class="stat-row" style="margin-top:44px; max-width:1100px;">
     <div class="stat-box"><span class="stat-num">17</span><span class="stat-label">Recommendations in Ontario guideline 17-10</span></div>
-    <div class="stat-box"><span class="stat-num">4</span><span class="stat-label">Run end to end so far</span></div>
-    <div class="stat-box"><span class="stat-num">36 / 37</span><span class="stat-label">Panel-cited studies found, on the questions run</span></div>
-    <div class="stat-box"><span class="stat-num">5</span><span class="stat-label">Stages, each leaving a record a reviewer can open</span></div>
+    <div class="stat-box"><span class="stat-num">45,318</span><span class="stat-label">Citations from the guideline's own search, re-run on PubMed</span></div>
+    <div class="stat-box"><span class="stat-num">94 / 124</span><span class="stat-label">Panel-cited studies kept by our screening</span></div>
+    <div class="stat-box"><span class="stat-num">4</span><span class="stat-label">Recommendations reached so far</span></div>
   </div>
   <div class="footer-line"><span>Postmastectomy breast reconstruction</span><span>Held-out comparison with a published guideline</span></div>
 </div>
@@ -667,7 +668,7 @@
       </div>
       <div class="d-big" style="color:#ef4444;">1.5 to 5 years</div>
       <div class="d-small">per guideline topic, while new evidence keeps arriving</div>
-      <div class="d-fact"><div class="d-fact-n">45,318</div><div class="d-fact-t">citations returned by this guideline's own literature search, each to be screened by hand</div></div>
+      <div class="d-fact"><div class="d-fact-n">45,318</div><div class="d-fact-t">citations returned by this guideline's own literature search, each to be screened by hand. We re-run that same search.</div></div>
     </div>
     <div class="d-panel d-panel-blue">
       <div class="d-panel-h">Our approach: the same steps, automated</div>
@@ -697,12 +698,12 @@
     <line x1="300" y1="46" x2="372" y2="46" class="a-ln" marker-end="url(#ah)"/>
     <rect x="378" y="0" width="470" height="92" rx="12" class="a-reg"/>
     <text x="613" y="30" class="a-h" text-anchor="middle">Registry (reviewed by a person, frozen)</text>
-    <text x="613" y="56" class="a-t" text-anchor="middle">Questions (PICO) · eligibility rules · outcomes</text>
-    <text x="613" y="78" class="a-t" text-anchor="middle">risk-of-bias tools · certainty method · wording rules</text>
+    <text x="613" y="56" class="a-t" text-anchor="middle">10 questions · 26 comparisons · 17 recommendations</text>
+    <text x="613" y="78" class="a-t" text-anchor="middle">eligibility · risk-of-bias tools · quality method · wording</text>
     <rect x="930" y="0" width="540" height="92" rx="12" class="a-in"/>
-    <text x="1200" y="30" class="a-h" text-anchor="middle">Literature</text>
-    <text x="1200" y="56" class="a-t" text-anchor="middle">Route A: the guideline's own reference library</text>
-    <text x="1200" y="78" class="a-t" text-anchor="middle">Route B: fresh PubMed search, same strategy and dates</text>
+    <text x="1200" y="30" class="a-h" text-anchor="middle">Literature: PubMed</text>
+    <text x="1200" y="56" class="a-t" text-anchor="middle">the guideline's published search strategy,</text>
+    <text x="1200" y="78" class="a-t" text-anchor="middle">same MeSH terms and date limits</text>
     <!-- registry bus -->
     <line x1="613" y1="92" x2="613" y2="128" class="a-ln"/>
     <line x1="115" y1="128" x2="1123" y2="128" class="a-ln"/>
@@ -717,18 +718,18 @@
     <g>
       <rect x="0" y="166" width="230" height="190" rx="12" class="a-st"/>
       <text x="18" y="198" class="a-n">1</text><text x="44" y="198" class="a-h">Search</text>
-      <text x="18" y="232" class="a-t">Run each question's</text>
-      <text x="18" y="254" class="a-t">search; collect</text>
-      <text x="18" y="276" class="a-t">candidate papers</text>
+      <text x="18" y="232" class="a-t">The guideline's search,</text>
+      <text x="18" y="254" class="a-t">run once on PubMed:</text>
+      <text x="18" y="276" class="a-t">45,318 citations</text>
       <rect x="18" y="312" width="84" height="26" rx="13" class="c-rule"/><text x="60" y="330" class="a-c" text-anchor="middle">rules</text>
     </g>
     <line x1="230" y1="261" x2="248" y2="261" class="a-ln" marker-end="url(#ah)"/>
     <g>
       <rect x="252" y="166" width="230" height="190" rx="12" class="a-st"/>
       <text x="270" y="198" class="a-n">2</text><text x="296" y="198" class="a-h">Screen</text>
-      <text x="270" y="232" class="a-t">Abstract, then full text:</text>
-      <text x="270" y="254" class="a-t">design, groups, sizes</text>
-      <text x="270" y="276" class="a-t">read with quotes</text>
+      <text x="270" y="232" class="a-t">Topic and design once,</text>
+      <text x="270" y="254" class="a-t">then per question:</text>
+      <text x="270" y="276" class="a-t">abstract, full text</text>
       <rect x="270" y="312" width="84" height="26" rx="13" class="c-model"/><text x="312" y="330" class="a-c" text-anchor="middle">model</text>
       <rect x="362" y="312" width="84" height="26" rx="13" class="c-rule"/><text x="404" y="330" class="a-c" text-anchor="middle">rules</text>
     </g>
@@ -746,9 +747,9 @@
     <g>
       <rect x="756" y="166" width="230" height="190" rx="12" class="a-st"/>
       <text x="774" y="198" class="a-n">4</text><text x="800" y="198" class="a-h">Synthesise</text>
-      <text x="774" y="232" class="a-t">Combine studies per</text>
-      <text x="774" y="254" class="a-t">outcome; rate certainty</text>
-      <text x="774" y="276" class="a-t">by the guideline's method</text>
+      <text x="774" y="232" class="a-t">Count which way the</text>
+      <text x="774" y="254" class="a-t">studies point; rate</text>
+      <text x="774" y="276" class="a-t">quality, guideline's way</text>
       <rect x="774" y="312" width="84" height="26" rx="13" class="c-rule"/><text x="816" y="330" class="a-c" text-anchor="middle">rules</text>
     </g>
     <line x1="986" y1="261" x2="1004" y2="261" class="a-ln" marker-end="url(#ah)"/>
@@ -756,14 +757,14 @@
       <rect x="1008" y="166" width="230" height="190" rx="12" class="a-st"/>
       <text x="1026" y="198" class="a-n">5</text><text x="1052" y="198" class="a-h">Recommend</text>
       <text x="1026" y="232" class="a-t">Direction and strength</text>
-      <text x="1026" y="254" class="a-t">from evidence-to-decision</text>
-      <text x="1026" y="276" class="a-t">rules; plain wording</text>
+      <text x="1026" y="254" class="a-t">by a fixed rule;</text>
+      <text x="1026" y="276" class="a-t">template wording</text>
       <rect x="1026" y="312" width="84" height="26" rx="13" class="c-rule"/><text x="1068" y="330" class="a-c" text-anchor="middle">rules</text>
     </g>
     <line x1="1238" y1="261" x2="1262" y2="261" class="a-ln" marker-end="url(#ah)"/>
     <rect x="1266" y="166" width="204" height="190" rx="12" class="a-out"/>
     <text x="1368" y="200" class="a-h" text-anchor="middle">Output</text>
-    <text x="1368" y="234" class="a-t" text-anchor="middle">Graded</text>
+    <text x="1368" y="234" class="a-t" text-anchor="middle">Draft</text>
     <text x="1368" y="256" class="a-t" text-anchor="middle">recommendation</text>
     <text x="1368" y="286" class="a-t" text-anchor="middle">+ full audit trail</text>
     <rect x="1316" y="312" width="104" height="26" rx="13" class="c-person"/><text x="1368" y="330" class="a-c" text-anchor="middle">clinician</text>
@@ -810,9 +811,9 @@
         </div>
       </div>
       <div class="d-panel">
-        <div class="d-panel-h">Two routes, scored separately</div>
-        <div class="d-route"><span class="d-tag-a">A</span><b>The guideline's own library.</b> Same papers the panel had: tests reading, appraisal and judgement.</div>
-        <div class="d-route"><span class="d-tag-b">B</span><b>Fresh PubMed search.</b> Same search strategy and dates: tests the whole review, including finding the papers.</div>
+        <div class="d-panel-h">Where the papers come from</div>
+        <div class="d-route"><b>The guideline's own search, re-run.</b> Same strategy, MeSH terms and dates, on PubMed. We never start from the panel's reference list, so the test covers the whole review, including finding the papers.</div>
+        <div class="d-route"><b>Ontario's structure.</b> Its 10 research questions, split into 26 comparisons, feeding its 17 recommendations.</div>
       </div>
     </div>
     <div style="display:flex; flex-direction:column; gap:14px;">
@@ -840,59 +841,68 @@
 
 <!-- D5: WORKED EXAMPLE -->
 <div class="slide light" id="d5">
-  <div class="kicker">Worked example · Recommendation 3.3, incision location in nipple-sparing mastectomy</div>
-  <h2>One recommendation, from question to comparison</h2>
+  <div class="kicker">Worked example · finding the evidence the way the guideline did</div>
+  <h2>From 45,318 citations to the papers behind each recommendation</h2>
   <div class="d-flow">
-    <div class="d-fstep"><div class="d-fn">1</div><div class="d-fh">Question</div><div class="d-fb">Inferolateral or inframammary fold incision vs periareolar or radial incision</div></div>
+    <div class="d-fstep"><div class="d-fn">1</div><div class="d-fh">Search</div><div class="d-fb">The guideline's published search, re-run on PubMed with the same MeSH terms and dates<br><span class="d-num">45,318</span> citations</div></div>
     <div class="d-farr">→</div>
-    <div class="d-fstep"><div class="d-fn">2</div><div class="d-fh">Find &amp; screen</div><div class="d-fb"><span class="d-num">49</span> papers kept<br><span class="d-num">7 / 8</span> of the panel's cited studies found</div></div>
+    <div class="d-fstep"><div class="d-fn">2</div><div class="d-fh">Topic &amp; design screen</div><div class="d-fb">Once, for every citation. The model reports facts with a quote; the guideline's rules decide</div></div>
     <div class="d-farr">→</div>
-    <div class="d-fstep"><div class="d-fn">3</div><div class="d-fh">Read &amp; appraise</div><div class="d-fb"><span class="d-num">20</span> studies read<br><span class="d-num">37</span> effect rows, each with its quote; risk of bias per study</div></div>
+    <div class="d-fstep"><div class="d-fn">3</div><div class="d-fh">Per-question screen</div><div class="d-fb">Abstract, then full text, for each of the 10 questions. Every exclusion keeps its reason and quote</div></div>
     <div class="d-farr">→</div>
-    <div class="d-fstep"><div class="d-fn">4</div><div class="d-fh">Synthesise</div><div class="d-fb">Nipple necrosis: <span class="d-num">3 / 3</span> deciding studies favour inframammary fold, each statistically clear<br>Periareolar vs IMF: OR <span class="d-num">7.2</span> (2.6 to 20.0)</div></div>
+    <div class="d-fstep"><div class="d-fn">4</div><div class="d-fh">Reading list</div><div class="d-fb">The papers read in full for each recommendation</div></div>
   </div>
-  <div class="d-compare">
-    <div class="d-cbox d-cours">
-      <div class="d-ch">Our recommendation (written without seeing the guideline)</div>
-      <div class="d-cq">"Inferolateral or inframammary fold incision <b>may be considered</b> over periareolar or radial incision to reduce necrosis."</div>
+  <div class="d-two" style="margin-top:16px; grid-template-columns: 1fr 1.15fr;">
+    <div class="d-panel d-panel-blue">
+      <div class="d-panel-h">The panel's cited studies, did we find them?</div>
+      <div class="d-small" style="margin-bottom:10px;">124 study citations across 16 recommendations, checked only after the run</div>
+      <div class="d-bars">
+        <div class="d-bar"><div class="d-bl">Kept by our screening</div><div class="d-bt"><div class="d-bf" style="width:76%;"></div></div><div class="d-bv">94 / 124</div></div>
+        <div class="d-bar"><div class="d-bl">On a full-text reading list</div><div class="d-bt"><div class="d-bf d-bf-amber" style="width:55%;"></div></div><div class="d-bv">68 / 124</div></div>
+      </div>
     </div>
-    <div class="d-cbox d-cgold">
-      <div class="d-ch">Ontario's published recommendation 3.3</div>
-      <div class="d-cq">(b) "To reduce nipple necrosis, inferolateral ... or inframammary fold incisions <b>are preferred</b>."<br>(a) "Periareolar incisions ... <b>should be avoided</b> unless there are oncologic or other specific reasons."</div>
-    </div>
-    <div class="d-cres">
-      <div class="d-res"><span class="tick">✓</span> 3.3b direction and strength agree</div>
-      <div class="d-res"><span class="tick">✓</span> 3.3a direction agrees (avoid periareolar)</div>
-      <div class="d-res"><span class="part">↑</span> 3.3a strength: the panel says "should"; the evidence alone supports "may"</div>
+    <div class="d-panel">
+      <div class="d-panel-h">Kept by our screening, per recommendation</div>
+      <div class="d-bars">
+        <div class="d-bar"><div class="d-bl">3.2 NSM patient selection</div><div class="d-bt"><div class="d-bf" style="width:100%;"></div></div><div class="d-bv">21 / 21</div></div>
+        <div class="d-bar"><div class="d-bl">1.2 BMI, smoking, diabetes</div><div class="d-bt"><div class="d-bf" style="width:100%;"></div></div><div class="d-bv">6 / 6</div></div>
+        <div class="d-bar"><div class="d-bl">1.6 Radiotherapy</div><div class="d-bt"><div class="d-bf" style="width:100%;"></div></div><div class="d-bv">5 / 5</div></div>
+        <div class="d-bar"><div class="d-bl">4 Implant placement</div><div class="d-bt"><div class="d-bf" style="width:86%;"></div></div><div class="d-bv">6 / 7</div></div>
+        <div class="d-bar"><div class="d-bl">3.3 Incision location</div><div class="d-bt"><div class="d-bf" style="width:75%;"></div></div><div class="d-bv">9 / 12</div></div>
+        <div class="d-bar"><div class="d-bl">3.1 NSM vs SSM</div><div class="d-bt"><div class="d-bf d-bf-amber" style="width:50%;"></div></div><div class="d-bv">6 / 12</div></div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- D6: RESULTS ON THE COMPLETED SLICE -->
+<!-- D6: RESULTS -->
 <div class="slide light" id="d6">
-  <div class="kicker">Results so far · the four recommendations run end to end</div>
-  <h2>Strong at finding the evidence; judgement steps are where the work is</h2>
-  <div class="d-two" style="margin-top:18px; grid-template-columns: 1.25fr 1fr;">
+  <div class="kicker">Results so far · recommendations reached from our own search</div>
+  <h2>Finding the evidence works; the judgement steps are early</h2>
+  <div class="d-two" style="margin-top:18px; grid-template-columns: 1.3fr 1fr;">
     <div>
       <table class="d-table">
-        <thead><tr><th>Recommendation</th><th>Papers found</th><th>Direction</th><th>Strength</th><th>Certainty</th></tr></thead>
+        <thead><tr><th>Recommendation</th><th>Panel's papers kept</th><th>Direction</th><th>Strength</th><th>Certainty</th></tr></thead>
         <tbody>
-          <tr><td><b>3.3</b> Incision location</td><td>7 / 8</td><td><span class="tick">✓ ✓</span></td><td><span class="tick">✓</span> <span class="part">panel stronger</span></td><td>n/a</td></tr>
-          <tr><td><b>4</b> Implant placement</td><td>5 / 5</td><td><span class="part">✓*</span></td><td><span class="part">✓*</span></td><td><span class="part">within one</span></td></tr>
-          <tr><td><b>3.2</b> NSM patient selection</td><td>17 / 19</td><td><span class="cross">✗</span> <span class="tick">✓</span></td><td><span class="tick">✓</span> <span class="part">panel stronger</span></td><td><span class="cross">two apart</span></td></tr>
-          <tr><td><b>3.1</b> NSM vs SSM</td><td>7 / 7</td><td><span class="part">withheld</span></td><td><span class="part">withheld</span></td><td><span class="part">within one</span></td></tr>
+          <tr><td><b>1.1</b> Age</td><td>1 / 1</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="cross">two apart</span></td></tr>
+          <tr><td><b>1.2</b> BMI, smoking, diabetes, hypertension</td><td>6 / 6</td><td><span class="tick">✓ ✓</span></td><td><span class="tick">✓ ✓</span></td><td>n/a</td></tr>
+          <tr><td><b>1.6</b> Radiotherapy</td><td>5 / 5</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td>n/a</td></tr>
+          <tr><td><b>3.1</b> NSM vs SSM</td><td>6 / 12</td><td><span class="part">withheld</span></td><td><span class="part">withheld</span></td><td><span class="cross">two apart</span></td></tr>
+          <tr><td><b>1.4, 1.5, 6</b></td><td colspan="4" style="color:#667;">run, but not enough appraised evidence yet to reach a recommendation</td></tr>
         </tbody>
       </table>
-      <div class="d-small" style="margin-top:12px;">Route A (the guideline's own library). Several marks per cell = several clauses. Small numbers: read as early signals, not estimates.<br>* Rec 4 agreed under an earlier version of our direction rule. Under the current rule, which counts a study only when its result is statistically clear, the three studies give no clear direction. Being re-run.</div>
+      <div class="d-small" style="margin-top:12px;">Several marks per cell = several clauses. Small numbers: read as early signals, not estimates.<br>Two of the matching clauses depend on how we read the panel's wording (for example, "should not be a contraindication" read as "for reconstruction"). Those readings are recorded and await a clinician's sign-off. Without them: direction 2 of 3.</div>
     </div>
     <div class="d-bars">
-      <div class="d-bar"><div class="d-bl">Papers found</div><div class="d-bt"><div class="d-bf" style="width:97%;"></div></div><div class="d-bv">36 / 37</div></div>
-      <div class="d-bar"><div class="d-bl">Direction</div><div class="d-bt"><div class="d-bf" style="width:67%;"></div></div><div class="d-bv">4 / 6*</div></div>
-      <div class="d-bar"><div class="d-bl">Strength</div><div class="d-bt"><div class="d-bf d-bf-amber" style="width:50%;"></div></div><div class="d-bv">3 / 6*</div></div>
-      <div class="d-bar"><div class="d-bl">Certainty within one level</div><div class="d-bt"><div class="d-bf d-bf-amber" style="width:67%;"></div></div><div class="d-bv">2 / 3</div></div>
-      <div class="d-small" style="margin-top:14px;">Of the 3 strength differences, 2 are cases where the panel recommended more strongly than the evidence rating alone supports.</div>
+      <div class="d-bar"><div class="d-bl">Panel's papers kept (all recs)</div><div class="d-bt"><div class="d-bf" style="width:76%;"></div></div><div class="d-bv">94 / 124</div></div>
+      <div class="d-bar"><div class="d-bl">Direction</div><div class="d-bt"><div class="d-bf" style="width:80%;"></div></div><div class="d-bv">4 / 5</div></div>
+      <div class="d-bar"><div class="d-bl">Strength</div><div class="d-bt"><div class="d-bf" style="width:80%;"></div></div><div class="d-bv">4 / 5</div></div>
+      <div class="d-bar"><div class="d-bl">Certainty within one level</div><div class="d-bt"><div class="d-bf d-bf-amber" style="width:2%;"></div></div><div class="d-bv">0 / 2</div></div>
+      <div class="d-small" style="margin-top:14px;">Certainty is rated with the guideline's own quality method. Ours comes out lower than the panel's: see the next slide.</div>
     </div>
   </div>
+  <!-- LEGACY NOTE: earlier library-based route; remove once no longer needed -->
+  <div class="d-legacy">Legacy: earlier versions of this work (October to November 2026) started from the guideline's own reference library and organised the work by topic "domains", rated certainty with GRADE, and pooled studies by meta-analysis. That approach is retired; its results are not used here.</div>
 </div>
 
 <!-- D7: WHERE WE DIFFER, AND NEXT -->
@@ -901,27 +911,27 @@
   <h2>Every difference has a reason we can name, and each points to a next step</h2>
   <div class="d-three">
     <div class="d-why">
-      <div class="d-why-h">1 · Panel judgement</div>
-      <div class="d-why-b">Where the evidence is rated low, our rule proposes "conditional". The panel sometimes chose "strong" from clinical experience (frozen section, incision).</div>
-      <div class="d-why-n"><b>Next:</b> the tool proposes a strength from the evidence; the panel decides.</div>
+      <div class="d-why-h">1 · Reading the panel's wording</div>
+      <div class="d-why-b">The panel often writes "should not be a contraindication". Treating that as "for reconstruction" is a judgement, not a fact in the text.</div>
+      <div class="d-why-n"><b>Next:</b> clinicians sign each reading in the review app.</div>
     </div>
     <div class="d-why">
       <div class="d-why-h">2 · How a question is framed</div>
-      <div class="d-why-b">For NSM vs SSM the panel reasoned "outcomes are similar, so NSM is acceptable". For NSM selection we asked a narrower question than the clause.</div>
-      <div class="d-why-n"><b>Next:</b> set safety questions and question scope with clinicians before the run.</div>
+      <div class="d-why-b">For age, BMI and radiotherapy the panel asks "is this a reason not to offer reconstruction?"; our questions compare patient groups, so our wording reads awkwardly. For NSM vs SSM the panel reasoned "outcomes are similar, so NSM is acceptable"; our rule withheld.</div>
+      <div class="d-why-n"><b>Next:</b> set question framing with clinicians before the run.</div>
     </div>
     <div class="d-why">
       <div class="d-why-h">3 · Risk-of-bias calibration</div>
-      <div class="d-why-b">Same tools as the panel, but our appraisal comes out stricter, so certainty lands one level lower.</div>
+      <div class="d-why-b">Same tools as the panel (RoB 2, ROBINS-I), but our appraisal comes out stricter, so certainty lands lower than the panel's.</div>
       <div class="d-why-n"><b>Next:</b> calibrate against clinician ratings of the same studies.</div>
     </div>
   </div>
   <div class="d-next">
     <div class="d-next-h">Roadmap</div>
     <div class="d-next-row">
-      <div class="d-next-i"><b>Now</b><br>4 recommendations end to end; review app built</div>
+      <div class="d-next-i"><b>Now</b><br>guideline's search re-run; 7 recommendations through the pipeline, 4 reached; review app built</div>
       <div class="d-farr">→</div>
-      <div class="d-next-i"><b>Next</b><br>clinician calibration; remaining 13 recommendations</div>
+      <div class="d-next-i"><b>Next</b><br>clinician sign-off and calibration; the remaining 10 recommendations</div>
       <div class="d-farr">→</div>
       <div class="d-next-i"><b>Then</b><br>a second guideline, no code changes</div>
     </div>
