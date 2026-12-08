@@ -623,6 +623,7 @@
   .d-fact { margin-top:auto; background:#fff; border:1px solid #f3c4c4; border-radius:12px; padding:14px 16px; display:flex; gap:16px; align-items:center; }
   .d-fact-n { font-size:2.1em; font-weight:800; color:var(--navy); line-height:1; }
   .d-fact-t { font-size:.85em; color:#334; line-height:1.35; }
+.legacy-note{margin-top:8px;font-size:.62em;color:#8a6a3a;border-top:1px dashed #e2c99a;padding-top:4px}
 .notyet{display:inline-block;font-size:.55em;font-weight:600;color:#64748b;background:#eef2f6;border:1px solid #cbd5e1;border-radius:4px;padding:2px 8px;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
 .d-legacy{position:absolute;left:4%;right:4%;bottom:14px;font-size:.6em;color:#8a6a3a;border-top:1px dashed #e2c99a;padding-top:5px}
 </style>
@@ -953,22 +954,22 @@
   <div class="title-eyebrow">npj Digital Medicine · AI for evidence-based medicine · 2026</div>
   <h1 style="font-size:2.5em; max-width:900px;">From a clinical question to a<br>graded recommendation</h1>
   <p style="margin-top:20px; font-size:1.02em; color:#7aa8cc; max-width:760px;">
-    An auditable large-language-model pipeline that carries clinician-defined,
-    pre-registered PICO questions through the everyday evidence-based-medicine
+    An auditable large-language-model pipeline that carries the guideline's own
+    research questions through the everyday evidence-based-medicine
     workflow — search, appraise, synthesise, recommend — and is validated by
     concordance against a published breast-reconstruction guideline, using that guideline's own methods.
   </p>
   <div class="stat-row" style="margin-top:40px; max-width:820px;">
     <div class="stat-box">
-      <span class="stat-num">22</span>
-      <span class="stat-label">Pre-registered clinician PICOs</span>
+      <span class="stat-num">10</span>
+      <span class="stat-label">The guideline's own research questions</span>
     </div>
     <div class="stat-box">
       <span class="stat-num">45,318</span>
-      <span class="stat-label">PubMed citations from the guideline's own search</span>
+      <span class="stat-label">Citations from the guideline's own search, re-run on PubMed</span>
     </div>
     <div class="stat-box">
-      <span class="stat-num">4</span>
+      <span class="stat-num">5</span>
       <span class="stat-label">Auditable stages</span>
     </div>
     <div class="stat-box">
@@ -978,10 +979,10 @@
   </div>
   <div class="title-org">
     <div class="org-dot"></div>
-    <span>PICO · ROBINS-I V2 / RoB 2 · DerSimonian–Laird · guideline's own certainty method · concordance benchmark</span>
+    <span>Guideline's own questions · RoB 2 / ROBINS-I V2 · direction by rule · guideline's quality method · held-out comparison</span>
   </div>
   <div class="footer-line">
-    <span>Research preview · first results on 4 recommendations</span>
+    <span>Research preview · first results from the guideline's own search</span>
     <span>npj Digital Medicine target venue</span>
   </div>
   <div class="refs" style="justify-content:center; bottom:46px; color: rgba(255,255,255,.7);">
@@ -1041,8 +1042,8 @@
       <div class="phase-block">
         <div class="phase-title">The same five steps clinicians already know</div>
         <div class="phase-body">
-          <strong>PICO</strong> question → <strong>search &amp; screen</strong> the literature →
-          <strong>appraise</strong> each study for risk of bias → <strong>synthesise</strong> (meta-analysis) →
+          <strong>Question</strong> → <strong>search &amp; screen</strong> the literature →
+          <strong>appraise</strong> each study for risk of bias → <strong>synthesise</strong> (count which way the studies point; meta-analysis only where the guideline pooled) →
           <strong>rate certainty</strong> with the guideline's own method → <strong>recommend</strong> a direction and strength.
           Each step is mapped to a stage the pipeline can run and log.
         </div>
@@ -1050,8 +1051,8 @@
       <div class="phase-block" style="border-left-color: var(--blue);">
         <div class="phase-title" style="color: var(--blue);">What goes in, what comes out</div>
         <div class="phase-body">
-          <strong>Input:</strong> clinician-defined, pre-registered PICO questions (not auto-generated).<br>
-          <strong>Output:</strong> for each question, a graded recommendation — a <strong>direction</strong> and a
+          <strong>Input:</strong> the guideline's own research questions, written into a registry a person reviews (not auto-generated).<br>
+          <strong>Output:</strong> for each recommendation, a graded recommendation — a <strong>direction</strong> and a
           <strong>strength</strong> — with a fully audit-logged derivation.<br>
           <strong>Test:</strong> concordance against a held-out guideline a real panel published, using the same methods that panel used.
         </div>
@@ -1059,7 +1060,7 @@
       <div class="phase-block" style="border-left-color: var(--amber);">
         <div class="phase-title" style="color: var(--amber);">What we do not claim</div>
         <div class="phase-body">
-          This is not end-to-end from plain language: the questions are supplied by clinicians. And a guideline's
+          This is not end-to-end from plain language: the questions are the guideline's own, reviewed by a person. And a guideline's
           patient-values and expert-opinion statements are not derivable from the papers — they are an explicit ceiling.
         </div>
       </div>
@@ -1120,9 +1121,9 @@
       </tr>
       <tr style="background: rgba(0,85,165,.06);">
         <td><strong>Ours</strong><br><span style="font-size:.72em;color:#0055a5">This work</span></td>
-        <td class="tick">Pre-registered PICO</td>
+        <td class="tick">The guideline's own questions</td>
         <td class="tick">Official RoB algorithm</td>
-        <td class="tick">Deterministic DL + certainty after pooling</td>
+        <td class="tick">Direction by fixed rule; meta-analysis where the guideline pooled</td>
         <td class="tick">Held-out, clause-level concordance</td>
       </tr>
     </tbody>
@@ -1130,8 +1131,8 @@
   <div class="quote-block" style="background:rgba(0,85,165,.06); border-left-color:var(--blue); color:#334;">
     Quicker is the closest prior work — it shows an LLM can go from question to recommendation.
     We add four things: risk of bias by the <strong>official ROBINS-I&nbsp;V2 / RoB&nbsp;2 algorithm</strong> (not a direct LLM rating),
-    <strong>deterministic</strong> meta-analysis with certainty rated <strong>after</strong> pooling on the guideline's own method, a <strong>concordance benchmark</strong>
-    on a published surgical guideline, and a pre-registered <strong>anti-leakage protocol</strong>.
+    synthesis by <strong>fixed rules</strong> the way the guideline did it, a <strong>concordance benchmark</strong>
+    that re-runs the guideline's own search, and an <strong>anti-leakage protocol</strong>.
   </div>
   <div class="refs">
     <strong>Refs</strong>
@@ -1162,12 +1163,12 @@
     <div class="phase-block" style="border-left-color: var(--sky);">
       <div class="phase-title">
         <span class="badge b-novel">Novel</span>
-        Deterministic synthesis, certainty rated after pooling
+        Synthesis by fixed rules, the guideline's way
       </div>
       <div class="phase-body">
-        Random-effects pooling uses <strong>DerSimonian–Laird computed in code</strong>, not sampled from a model;
-        certainty is rated <strong>after</strong> pooling, with the guideline's own method (risk of bias, precision, consistency, directness), combined across the critical outcomes.
-        The arithmetic is not a source of model variance.
+        Direction comes from <strong>counting which way the studies point</strong>, in code; meta-analysis is used only where the guideline itself pooled.
+        Certainty is then rated with the guideline's own method (risk of bias, precision, consistency, directness), combined across the critical outcomes.
+        No number comes from a model.
       </div>
     </div>
     <div class="phase-block" style="border-left-color: var(--amber);">
@@ -1186,8 +1187,8 @@
         A concordance benchmark with an anti-leakage protocol
       </div>
       <div class="phase-body">
-        We validate by <strong>per-clause concordance</strong> against the held-out Ontario 17-10 guideline. Questions are
-        pre-registered in neutral form behind an answer-echo lint, frozen and <strong>SHA-256-hashed</strong> before any run,
+        We validate by <strong>per-clause concordance</strong> against the held-out Ontario 17-10 guideline. The guideline's
+        questions and rules are written in neutral form, frozen and <strong>SHA-256-hashed</strong> before any run,
         with the guideline's clauses, citations, and effects kept out of the pipeline entirely.
       </div>
     </div>
@@ -1203,7 +1204,7 @@
 ══════════════════════════════════════════════════════ -->
 <div class="slide light" id="s5">
   <div class="kicker">Architecture</div>
-  <h2>Four function-named stages</h2>
+  <h2>The pipeline, stage by stage</h2>
 
   <div class="legend">
     <div class="legend-item"><div class="legend-dot" style="background:var(--amber);"></div> LLM step — reads &amp; answers standardised questions</div>
@@ -1212,7 +1213,7 @@
   </div>
 
   <div class="pipe-strip" style="margin-top:16px;">
-    <div class="pipe-node a">Pre-registered PICO</div>
+    <div class="pipe-node a">Guideline's questions</div>
     <div class="pipe-arrow">→</div>
     <div class="pipe-node b">Retrieval &amp; Screening</div>
     <div class="pipe-arrow">→</div>
@@ -1232,7 +1233,7 @@
     <div class="phase-block" style="border-left-color:var(--amber); margin:0;">
       <div class="phase-title" style="color:var(--amber);">1 · Retrieval &amp; Screening</div>
       <div class="phase-body">
-        The guideline's search, translated to PubMed → topic and design screen → per-question screen (the model reports facts; the guideline's rules decide).<br>
+        The guideline's search, re-run once on PubMed → topic and design screen → per-question screen (the model reports facts; the guideline's rules decide).<br>
         <span class="tag">artifact</span> per-question evidence set, each exclusion with a quote<br>
         <span class="tag">measure</span> citation precision / recall / F1
       </div>
@@ -1240,8 +1241,8 @@
     <div class="phase-block" style="border-left-color:var(--sky); margin:0;">
       <div class="phase-title">2 · Appraisal &amp; Synthesis</div>
       <div class="phase-body">
-        Verbatim extraction with provenance → official RoB algorithm → DerSimonian–Laird pooling → certainty after pooling.<br>
-        <span class="tag">artifact</span> extraction table · RoB derivation · pooled effect · certainty<br>
+        Verbatim extraction with provenance → official RoB algorithm → direction counted by rule (meta-analysis only where the guideline pooled) → quality rating, guideline's method.<br>
+        <span class="tag">artifact</span> extraction table · RoB derivation · direction count · certainty<br>
         <span class="tag">measure</span> within-CI, RoB κ, certainty agreement
       </div>
     </div>
@@ -1273,15 +1274,15 @@
 ══════════════════════════════════════════════════════ -->
 <div class="slide light" id="s6">
   <div class="kicker">The Input</div>
-  <h2>Pre-registered, neutral PICO questions — frozen before any run</h2>
+  <h2>The guideline's own questions, frozen before any run</h2>
   <div class="split" style="flex-direction:row; gap:40px; flex:1;">
     <div class="col-60" style="display:flex; flex-direction:column; gap:14px;">
-      <p>The object under test is the <strong>evidence-to-recommendation reasoning</strong>, not question generation. So the 22 questions are authored and pre-registered by clinicians — the pipeline performs no automated scoping.</p>
+      <p>The object under test is the <strong>evidence-to-recommendation work</strong>, not question writing. So we use the guideline's own research questions: <strong>10 questions</strong>, split into <strong>26 comparisons</strong>, feeding its <strong>17 recommendations</strong>. A person reviews them — the pipeline performs no automated scoping.</p>
       <div class="phase-block">
-        <div class="phase-title">Answer-echo lint</div>
+        <div class="phase-title">Written in neutral form</div>
         <div class="phase-body">
-          Each PICO is written in neutral, open form. A lint blocks any phrasing that presupposes a recommendation
-          direction (verbs or comparative framings that encode the answer), so a question cannot leak its own answer.
+          Each comparison names its groups, population and outcomes, never the answer: nothing in the registry says
+          which side the panel favoured, so a question cannot leak its own answer.
         </div>
       </div>
       <div class="phase-block">
@@ -1302,13 +1303,11 @@
     </div>
     <div class="col-40">
       <div style="background:var(--ice); border-radius:12px; padding:20px; border:1px solid #c8ddf0; height:100%; display:flex; flex-direction:column; justify-content:center; gap:10px;">
-        <div style="font-size:.75em; color:#4b6683; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px;">Pre-registration workflow</div>
-        <div class="flow-box" style="text-align:center;">Author neutral PICO</div>
-        <div class="flow-down" style="text-align:center;">↓ answer-echo lint</div>
+        <div style="font-size:.75em; color:#4b6683; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px;">Registry workflow</div>
+        <div class="flow-box" style="text-align:center;">Guideline's questions → comparisons</div>
+        <div class="flow-down" style="text-align:center;">↓ a person reviews the registry</div>
         <div class="flow-box highlight" style="text-align:center;">🔒 Freeze + SHA-256 hash</div>
-        <div class="flow-down" style="text-align:center;">↓ run pipeline</div>
-        <div class="flow-box" style="text-align:center;">Graded recommendation</div>
-        <div class="flow-down" style="text-align:center;">↓ one-way valve</div>
+        <div class="flow-down" style="text-align:center;">↓ run pipeline · one-way valve</div>
         <div class="flow-box" style="text-align:center; border-color:var(--green); background:rgba(34,197,94,.1); color:#15803d;">Score vs held-out gold</div>
       </div>
     </div>
@@ -1317,6 +1316,7 @@
     <strong>Refs</strong>
     <span title="Manuscript in this repository">Manuscript — Methods: Study design &amp; Anti-leakage protocol</span>
   </div>
+  <div class="legacy-note">Legacy: earlier versions used 22 clinician-written PICO questions grouped into topic domains.</div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════
@@ -1325,31 +1325,33 @@
 <div class="slide light" id="s7">
   <div class="kicker">The Clinical Questions</div>
   <h2>Postmastectomy breast-reconstruction decisions</h2>
-  <p style="margin-bottom:18px;">The 22 pre-registered questions span the decisions patients and surgeons actually face. Representative decision domains, in familiar PICO form:</p>
+  <p style="margin-bottom:14px;">The guideline's 10 research questions span the decisions patients and surgeons actually face. Each is split into the comparisons it asks about:</p>
   <table>
     <thead>
-      <tr><th>Decision domain</th><th>Population</th><th>Intervention</th><th>Comparator</th><th>Key outcomes</th></tr>
+      <tr><th style="width:32%;">Research question</th><th>Comparisons</th></tr>
     </thead>
     <tbody>
-      <tr><td><strong>Reconstruction type</strong></td><td>Post-mastectomy</td><td>Implant-based</td><td>Autologous tissue</td><td>Complications, QoL</td></tr>
-      <tr><td><strong>Timing</strong></td><td>Post-mastectomy</td><td>Immediate</td><td>Delayed</td><td>Complication rate, QoL</td></tr>
-      <tr><td><strong>Reconstruction × PMRT</strong></td><td>Planned radiotherapy</td><td>Immediate reconstruction</td><td>Delayed reconstruction</td><td>Complications, revision</td></tr>
-      <tr><td><strong>Nipple-sparing</strong></td><td>Eligible candidates</td><td>Nipple-sparing mastectomy</td><td>Skin-sparing / total</td><td>Local recurrence, survival</td></tr>
-      <tr><td style="color:#0055a5; font-weight:700;">Domain 4 — sequencing</td><td>Systemic-therapy candidates</td><td>Neoadjuvant chemotherapy</td><td>Adjuvant sequencing</td><td>Oncologic &amp; reconstructive outcomes</td></tr>
+      <tr><td><strong>1 · Who is a candidate</strong></td><td>age · BMI, smoking, diabetes, hypertension · breast size · previous surgery · neoadjuvant chemotherapy · radiotherapy</td></tr>
+      <tr><td><strong>2 · Timing</strong></td><td>without radiotherapy · with radiotherapy · interval after radiotherapy</td></tr>
+      <tr><td><strong>3a · Nipple-sparing vs skin-sparing</strong></td><td>nipple-sparing vs skin-sparing mastectomy</td></tr>
+      <tr><td><strong>3b–c · Nipple-sparing technique</strong></td><td>patient selection · incision · nerve preservation · skin tension · thermal injury · operative planning</td></tr>
+      <tr><td><strong>4 · Implant plane</strong></td><td>prepectoral vs subpectoral</td></tr>
+      <tr><td><strong>5 · Matrices and mesh</strong></td><td>ADM vs none · one ADM vs another · ADM treatments · synthetic mesh</td></tr>
+      <tr><td><strong>6 · Fat grafting</strong></td><td>oncologic safety · quality of life · after radiotherapy · imaging · total fat grafting</td></tr>
     </tbody>
   </table>
   <div class="stat-row" style="margin-top:18px;">
     <div class="stat-box">
-      <span class="stat-num">22</span>
-      <span class="stat-label">Pre-registered PICO questions</span>
+      <span class="stat-num">10</span>
+      <span class="stat-label">Research questions</span>
     </div>
     <div class="stat-box">
       <span class="stat-num">17</span>
       <span class="stat-label">Recommendations in the guideline</span>
     </div>
     <div class="stat-box">
-      <span class="stat-num">4</span>
-      <span class="stat-label">Run end to end so far</span>
+      <span class="stat-num">26</span>
+      <span class="stat-label">Comparisons</span>
     </div>
     <div class="stat-box">
       <span class="stat-num">1</span>
@@ -1377,7 +1379,7 @@
         <div class="flow-down">↓ records after the guideline's search date dropped</div>
         <div class="flow-row"><div class="flow-box">Topic filter, then study-design screen</div></div>
         <div class="flow-down">↓ assign each paper to the contrasts it reports</div>
-        <div class="flow-row"><div class="flow-box">Pool sibling questions into families</div></div>
+        <div class="flow-row"><div class="flow-box">Group related questions into families</div></div>
         <div class="flow-down">↓ per-question screen</div>
         <div class="flow-row"><div class="flow-box highlight">Model reports facts · guideline rules decide</div></div>
         <div class="flow-down">↓</div>
@@ -1396,7 +1398,7 @@
           <div class="stat-box" style="background:white;"><span class="stat-num">47%</span><span class="stat-label">Precision, same family</span></div>
           <div class="stat-box" style="background:white;"><span class="stat-num">34%</span><span class="stat-label">Precision, prepectoral vs subpectoral</span></div>
         </div>
-        <p style="font-size:.75em; color:#667; margin-top:10px;">Recall = of the studies the panel cited, how many the abstract screen kept. Precision = of the studies kept, how many the panel cited. These questions were used to tune the screen; held-out question numbers come next. On the four recommendations run end to end, the panel's cited studies were found 36 of 37 times.</p>
+        <p style="font-size:.75em; color:#667; margin-top:10px;">Recall = of the studies the panel cited, how many the abstract screen kept. Precision = of the studies kept, how many the panel cited. Used to tune the screen. Across all recommendations: 94 of the panel's 124 cited studies kept.</p>
       </div>
     </div>
   </div>
@@ -1485,7 +1487,7 @@
         </div>
         <div class="divider" style="margin:14px 0;"></div>
         <div class="stat-row" style="margin:0;">
-          <div class="stat-box" style="background:white;"><span class="stat-num">4 / 4</span><span class="stat-label">Matched effects inside the guideline's CI (Rec 3.3)</span></div>
+          <div class="stat-box" style="background:white;"><span class="stat-num"><span class="notyet">not yet measured</span></span><span class="stat-label">Within-CI agreement, current search</span></div>
           <div class="stat-box" style="background:white;"><span class="stat-num"><span class="notyet">not yet measured</span></span><span class="stat-label">Field-level accuracy (A)</span></div>
         </div>
       </div>
@@ -1552,60 +1554,43 @@
 ══════════════════════════════════════════════════════ -->
 <div class="slide light" id="s12">
   <div class="kicker">Stage 2 — Synthesis</div>
-  <h2>Deterministic DerSimonian–Laird meta-analysis</h2>
+  <h2>Synthesis the guideline's way: count the direction, pool only where the panel pooled</h2>
   <div class="split" style="flex-direction:row; gap:40px; flex:1;">
-    <div class="col" style="display:flex; flex-direction:column; gap:14px;">
-      <p>Where two or more studies report a common outcome on a common scale, effects are pooled by the <strong>DerSimonian–Laird random-effects estimator, computed in code</strong>. The estimate, heterogeneity, and interval are calculated — <strong>never sampled from the model</strong>.</p>
+    <div class="col" style="display:flex; flex-direction:column; gap:12px;">
+      <p>The guideline pooled only for fat grafting and cancer recurrence; elsewhere it summarised studies without a meta-analysis. We do the same.</p>
       <div class="phase-block">
-        <div class="phase-title">Computed, not narrated</div>
-        <div class="phase-body">Between-study variance (τ²), per-study weights, the pooled estimate, its confidence interval, and I² heterogeneity are all deterministic — so the arithmetic is not a source of model variance and can be independently recomputed from the extracted data.</div>
+        <div class="phase-title">Counting the direction (most topics)</div>
+        <div class="phase-body">For each outcome, a study counts for one side only when its confidence interval excludes no effect. A direction needs <strong>at least 3 studies</strong>, with <strong>at least 75%</strong> agreeing. Otherwise there is no clear direction, and the rule says so.</div>
       </div>
       <div class="phase-block">
-        <div class="phase-title">Only the inputs come from the LLM</div>
-        <div class="phase-body">The model's role ends at extracting the numeric inputs (with provenance). Everything downstream of the numbers is code.</div>
+        <div class="phase-title">Meta-analysis where the guideline pooled</div>
+        <div class="phase-body">Random-effects, inverse-variance pooling of odds ratios, as the guideline describes, computed in code and never sampled from the model.</div>
       </div>
       <div class="phase-block" style="border-left-color:var(--green);">
-        <div class="phase-title" style="color:var(--green);">Feeds the certainty rating</div>
-        <div class="phase-body">The pooled effect and its precision feed the certainty rating in the next step, so certainty is rated <strong>after</strong> pooling.</div>
+        <div class="phase-title" style="color:var(--green);">Only the inputs come from the model</div>
+        <div class="phase-body">The model's role ends at extracting each study's numbers, with provenance. The count, the pooling and the certainty rating that follows are code.</div>
       </div>
     </div>
     <div class="col" style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
       <div style="background:var(--ice); border:1px solid #c8ddf0; border-radius:10px; padding:20px;">
-        <div style="font-size:.75em; color:#4b6683; text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px;">Outcome type → estimator</div>
-        <div style="display:flex; flex-direction:column; gap:8px; font-size:.8em;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <div style="background:rgba(26,127,193,.16); border:1px solid var(--sky); border-radius:5px; padding:4px 10px; color:#003087; white-space:nowrap;">Binary</div>
-            <div style="color:#4b6683;">→</div>
-            <div style="color:#223;">Odds Ratio (OR) + 95% CI</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <div style="background:rgba(245,158,11,.15); border:1px solid var(--amber); border-radius:5px; padding:4px 10px; color:#7a4a00; white-space:nowrap;">Continuous</div>
-            <div style="color:#4b6683;">→</div>
-            <div style="color:#223;">Mean Difference (MD)</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <div style="background:rgba(139,92,246,.16); border:1px solid #a78bfa; border-radius:5px; padding:4px 10px; color:#5b21b6; white-space:nowrap;">Time-to-event</div>
-            <div style="color:#4b6683;">→</div>
-            <div style="color:#223;">Hazard Ratio (HR)</div>
-          </div>
-        </div>
-        <div class="divider" style="margin:14px 0;"></div>
-        <div style="font-size:.78em; color:#4b6683; margin-bottom:8px;">Computation chain (in code)</div>
+        <div style="font-size:.75em; color:#4b6683; text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px;">Direction rule (in code)</div>
         <div class="flow" style="font-size:.85em;">
-          <div class="flow-box" style="margin-bottom:4px;">Extracted outcomes</div>
-          <div class="flow-down" style="margin:2px 0;">↓ τ² → per-study weights</div>
-          <div class="flow-box highlight">Random-effects pooling</div>
-          <div class="flow-down" style="margin:2px 0;">↓</div>
-          <div class="flow-box" style="border-color:var(--green); color:#15803d;">Pooled effect [95% CI], I²</div>
+          <div class="flow-box">Each study's effect + 95% CI, per outcome</div>
+          <div class="flow-down" style="margin:2px 0;">↓ does the CI exclude no effect?</div>
+          <div class="flow-box highlight">Clear studies vote for a side</div>
+          <div class="flow-down" style="margin:2px 0;">↓ at least 3 votes, at least 75% agree</div>
+          <div class="flow-box" style="border-color:var(--green); color:#15803d;">Direction, or "no clear direction" → certainty rating</div>
         </div>
       </div>
     </div>
   </div>
   <div class="refs">
     <strong>Refs</strong>
-    <span title="Manuscript in this repository">Manuscript — Results/Methods: Deterministic meta-analysis</span>
-    <span title="Reference 19">DerSimonian &amp; Laird 1986</span>
+    <span title="External reference">Cochrane Handbook, ch. 12 (synthesis without meta-analysis)</span>
+    <span title="External reference">SWiM reporting guideline</span>
+    <span title="External — published guideline">Ontario 17-10 methods</span>
   </div>
+  <div class="legacy-note">Legacy: earlier versions pooled every outcome with a DerSimonian–Laird random-effects meta-analysis.</div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════
@@ -1613,10 +1598,10 @@
 ══════════════════════════════════════════════════════ -->
 <div class="slide light" id="s12b">
   <div class="kicker">Stage 2 — Certainty</div>
-  <h2>Certainty on the guideline's own method, after pooling</h2>
+  <h2>Certainty on the guideline's own method, after synthesis</h2>
   <div class="split" style="flex-direction:row; gap:40px; flex:1;">
     <div class="col" style="display:flex; flex-direction:column; gap:12px;">
-      <p>Once outcomes are pooled, the <strong>overall quality of the evidence</strong> is rated per outcome, the same way the guideline's panel rated it. The guideline did not use GRADE, so neither do we for the comparison.</p>
+      <p>Once the studies for each outcome are summarised, the <strong>overall quality of the evidence</strong> is rated per outcome, the same way the guideline's panel rated it. The guideline did not use GRADE, so neither do we for the comparison.</p>
 <!-- REMOVABLE NOTE (GRADE switch): delete this div once the change is settled -->
   <div class="grade-note" style="font-size:.66em; color:#7a4a00; background:#fff7e6; border:1px solid #f5c97a; border-radius:6px; padding:6px 12px; margin:4px 0 8px;">
     <strong>Note:</strong> earlier versions of this work rated certainty with GRADE. From December 2026 the comparison uses the guideline's own method (risk of bias, precision, consistency, directness), because the guideline itself did not use GRADE.
@@ -1655,17 +1640,17 @@
       </div>
       <div class="phase-block">
         <div class="phase-title">Recorded with its rationale</div>
-        <div class="phase-body">Each domain judgement is logged with its reason, so a downgrade can be traced rather than trusted.</div>
+        <div class="phase-body">Each factor's judgement is logged with its reason, so a downgrade can be traced rather than trusted.</div>
       </div>
       <div class="stat-row" style="margin:0;">
-        <div class="stat-box"><span class="stat-num"><span class="notyet">not yet measured</span></span><span class="stat-label">Pooled-effect agreement (p of q)</span></div>
-        <div class="stat-box"><span class="stat-num">2 / 3</span><span class="stat-label">Certainty within one level of the panel</span></div>
+        <div class="stat-box"><span class="stat-num"><span class="notyet">not yet measured</span></span><span class="stat-label">Effect agreement with the panel (p of q)</span></div>
+        <div class="stat-box"><span class="stat-num">0 / 2</span><span class="stat-label">Certainty within one level of the panel (ours lower)</span></div>
       </div>
     </div>
   </div>
     <div class="refs">
     <strong>Refs</strong>
-    <span title="Manuscript in this repository">Manuscript — Methods: certainty rated after pooling</span>
+    <span title="Manuscript in this repository">Manuscript — Methods: certainty rated after synthesis</span>
     <span title="External — published guideline">Ontario 17-10 methods</span>
   </div>
 </div>
@@ -1722,38 +1707,39 @@
   <div class="split" style="flex-direction:row; gap:36px; flex:1;">
     <div class="col-60">
       <div style="background:white; border:1px solid #c8ddf0; border-radius:10px; padding:18px; font-size:.8em; height:100%;">
-        <div style="font-size:.72em; color:#667; text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;">Illustrative worked example — Domain 4 (neoadjuvant chemotherapy)</div>
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <span style="background:#003087; color:white; padding:3px 10px; border-radius:4px; font-size:.85em; font-weight:700;">DERIVED VERB</span>
-          <span style="background:#22c55e; color:white; padding:3px 10px; border-radius:4px; font-size:.85em; font-weight:700;">“SHOULD”</span>
+        <div style="font-size:.72em; color:#667; text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;">What the output holds, for each recommendation</div>
+        <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+          <span style="background:#003087; color:white; padding:3px 10px; border-radius:4px; font-size:.85em; font-weight:700;">DIRECTION</span>
+          <span style="background:#003087; color:white; padding:3px 10px; border-radius:4px; font-size:.85em; font-weight:700;">STRENGTH</span>
+          <span style="background:#22c55e; color:white; padding:3px 10px; border-radius:4px; font-size:.85em; font-weight:700;">VERB</span>
+          <span style="background:#64748b; color:white; padding:3px 10px; border-radius:4px; font-size:.85em; font-weight:700;">CERTAINTY</span>
         </div>
-        <p style="color:#223; font-size:.9em; margin-bottom:10px;">Scored from Ontario 17-10 recommendation <strong>1.5</strong>, the pipeline's deterministically derived verb <strong>“should”</strong> matched the guideline's verb — demonstrating the full certainty → strength → verb derivation on a single clause.</p>
+        <p style="color:#223; font-size:.9em; margin-bottom:10px;">Plus the studies counted for each side, the rule that fired, and one sentence built from the frozen question and the decision. Where the rule finds no clear direction, the output says "no recommendation can be made" and why.</p>
         <div class="divider" style="background:#dde8f4; margin:10px 0;"></div>
-        <div style="font-size:.8em; color:#334;">
-          <span class="pending">illustrative only</span> &nbsp; This is a demonstration of the derivation on one clause, <strong>not</strong> a benchmark result. Every benchmark number in this deck comes from the scored runs.
-        </div>
+        <div style="font-size:.85em; color:#334;">The worked example and the results from the guideline's own search are on slides 5 and 6.</div>
       </div>
     </div>
     <div class="col-40" style="display:flex; flex-direction:column; gap:12px;">
       <div class="phase-block">
-        <div class="phase-title">One recommendation per question</div>
-        <div class="phase-body">For each PICO the pipeline emits a direction, a strength, and a verb — with the audit-log trace attached.</div>
+        <div class="phase-title">One output per recommendation</div>
+        <div class="phase-body">For each recommendation the pipeline emits a direction, a strength, and a verb — with the audit-log trace attached.</div>
       </div>
       <div class="phase-block" style="border-left-color:var(--amber);">
         <div class="phase-title" style="color:var(--amber);">First results are in</div>
-        <div class="phase-body">Four recommendations have now run end to end and been scored. The full worked example (Recommendation 3.3) and the results table are in the main section of this deck.</div>
+        <div class="phase-body">Four recommendations have been reached from the guideline's own search and scored. The results table is on slide 6.</div>
       </div>
       <div class="phase-block" style="border-left-color:var(--blue);">
         <div class="phase-title">Everything is saved</div>
-        <div class="phase-body">Screened set, extraction table with provenance, signaling-question answers with the algorithm's derivation, pooled estimate, and the certainty→strength→verb trace.</div>
+        <div class="phase-body">Screened set, extraction table with provenance, signaling-question answers with the algorithm's derivation, the direction count, and the certainty→strength→verb trace.</div>
       </div>
     </div>
   </div>
   <div class="refs">
     <strong>Refs</strong>
     <span title="Manuscript in this repository">Manuscript — Results R6 / Figure 7d</span>
-    <span title="External — published guideline">Ontario 17-10 recommendation 1.5</span>
+    <span title="External — published guideline">Ontario 17-10 methods</span>
   </div>
+  <div class="legacy-note">Legacy: an earlier single-clause example (topic domain 4, Recommendation 1.5) came from the retired library-based route.</div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════
@@ -1766,23 +1752,23 @@
   <div style="display:grid; grid-template-columns: repeat(2,1fr); gap:14px; flex:1;">
     <div class="phase-block">
       <div class="phase-title">Citation precision / recall / F1</div>
-      <div class="phase-body">Did we recover the studies the panel cited? <strong>36 of 37</strong> so far.</div>
+      <div class="phase-body">Did we recover the studies the panel cited? Our screening kept <strong>94 of 124</strong>.</div>
     </div>
     <div class="phase-block">
       <div class="phase-title">Effect within-CI agreement</div>
-      <div class="phase-body">Does our extracted effect fall inside the guideline's reported CI? <strong>4 of 4</strong> matched effects so far, all in Rec 3.3.</div>
+      <div class="phase-body">Does our extracted effect fall inside the guideline's reported CI? <span class="notyet">not yet measured</span></div>
     </div>
     <div class="phase-block">
       <div class="phase-title">Recommendation direction agreement</div>
-      <div class="phase-body">Matched by <strong>verb family</strong>, so synonymous verbs count as agreeing. <strong>4 of 6</strong> clauses so far.</div>
+      <div class="phase-body">Matched by <strong>verb family</strong>, so synonymous verbs count as agreeing. <strong>4 of 5</strong> clauses so far.</div>
     </div>
     <div class="phase-block">
       <div class="phase-title">Strength — quadratic-weighted κ</div>
-      <div class="phase-body">Strong-vs-conditional near-misses penalised less than direction reversals. <strong>3 of 6</strong> clauses agree so far.</div>
+      <div class="phase-body">Strong-vs-conditional near-misses penalised less than direction reversals. <strong>4 of 5</strong> clauses agree so far.</div>
     </div>
     <div class="phase-block">
       <div class="phase-title">Risk-of-bias &amp; certainty agreement</div>
-      <div class="phase-body">Certainty on the guideline's own method: <strong>2 of 3</strong> within one level so far. Risk-of-bias κ needs clinician ratings: <span class="notyet">not yet measured</span>.</div>
+      <div class="phase-body">Certainty on the guideline's own method: <strong>0 of 2</strong> within one level so far (ours lower). Risk-of-bias κ needs clinician ratings: <span class="notyet">not yet measured</span>.</div>
     </div>
     <div class="phase-block" style="border-left-color:var(--blue);">
       <div class="phase-title" style="color:var(--blue);">LLM-as-Judge (robustness)</div>
@@ -1803,14 +1789,14 @@
   <h2>Every stage emits an inspectable artifact</h2>
   <div class="split" style="flex-direction:row; gap:40px; flex:1;">
     <div class="col" style="display:flex; flex-direction:column; gap:12px;">
-      <p>The design goal throughout is <strong>auditability</strong>. The judgements that most influence a recommendation — risk of bias, pooled effect, certainty, and strength — are produced by deterministic instruments and rules, not by an opaque model rating. A methodologist can re-derive any recommendation without rerunning the model.</p>
+      <p>The design goal throughout is <strong>auditability</strong>. The judgements that most influence a recommendation — risk of bias, direction, certainty, and strength — are produced by deterministic instruments and rules, not by an opaque model rating. A methodologist can re-derive any recommendation without rerunning the model.</p>
       <div class="phase-block">
         <div class="phase-title">Deterministic where it matters</div>
-        <div class="phase-body">The official RoB algorithm, DerSimonian–Laird pooling, the certainty rating, and the certainty→strength→verb rule are all code — independently recomputable from the released artifacts.</div>
+        <div class="phase-body">The official RoB algorithm, the direction count, the certainty rating, and the certainty→strength→verb rule are all code — independently recomputable from the released artifacts.</div>
       </div>
       <div class="phase-block" style="border-left-color:var(--green);">
         <div class="phase-title" style="color:var(--green);">The model, kept on a short leash</div>
-        <div class="phase-body">LLM steps read studies and answer standardised questions with quotations; they never set a risk-of-bias score, a pooled number, or a recommendation strength.</div>
+        <div class="phase-body">LLM steps read studies and answer standardised questions with quotations; they never set a risk-of-bias score, a direction, or a recommendation strength.</div>
       </div>
     </div>
     <div class="col" style="display:flex; flex-direction:column; justify-content:center;">
@@ -1819,10 +1805,10 @@
         <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">screened_set</span> <span style="color:#445566;">{ included, excluded, adjudicated }</span></div>
         <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">extraction_table</span> <span style="color:#445566;">{ field → table/cell provenance }</span></div>
         <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">rob_derivation</span> <span style="color:#445566;">{ signaling answers + quotes → judgement }</span></div>
-        <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">pooled_effect</span> <span style="color:#445566;">{ estimate, CI, I² }</span></div>
-        <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">grade_certainty</span> <span style="color:#445566;">{ per-outcome + rationale }</span></div>
+        <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">direction_count</span> <span style="color:#445566;">{ studies per side, rule applied }</span></div>
+        <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">quality_rating</span> <span style="color:#445566;">{ per-outcome + rationale, guideline's method }</span></div>
         <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">rec_trace</span> <span style="color:#445566;">{ certainty → strength → verb }</span></div>
-        <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">leakage_checks</span> <span style="color:#445566;">{ lint pass, protocol SHA-256 }</span></div>
+        <div><span style="color:#4ade80;">✓</span> <span style="color:#88bbee;">leakage_checks</span> <span style="color:#445566;">{ held-out check, protocol SHA-256 }</span></div>
         <div style="margin-top:6px; color:#334455;">_</div>
       </div>
     </div>
@@ -1839,7 +1825,7 @@
 <div class="slide light" id="s17">
   <div class="kicker">The Benchmark</div>
   <h2>Held-out gold: Ontario Health (PEBC) Guideline 17-10</h2>
-  <p style="margin-bottom:16px;">We validate against a <strong>published, evidence-rated</strong> breast-reconstruction guideline, chosen because it covers exactly the decision domains our 22 questions address. Its recommendation text, cited studies, and reported effects are <strong>held out</strong> and used only for scoring.</p>
+  <p style="margin-bottom:16px;">We validate against a <strong>published, evidence-rated</strong> breast-reconstruction guideline, and we use its own 10 research questions. Its recommendation text, cited studies, and reported effects are <strong>held out</strong> and used only for scoring.</p>
   <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
     <div class="phase-block">
       <div class="phase-title">What the gold provides</div>
@@ -1871,31 +1857,28 @@
 ══════════════════════════════════════════════════════ -->
 <div class="slide light" id="s18">
   <div class="kicker">Results</div>
-  <h2>Concordance summary · first results</h2>
-  <p style="margin-bottom:12px;">Four of the guideline's 17 recommendations have run end to end and been scored. These are small numbers: read them as early signals, not estimates. Cells marked "not yet measured" need further runs or clinician ratings.</p>
+  <h2>Concordance summary · first results from the guideline's own search</h2>
+  <p style="margin-bottom:12px;">The guideline's search, re-run on PubMed, feeds every number below. Seven of the 17 recommendations have gone through the pipeline and four reached a recommendation. Small numbers: read them as early signals, not estimates.</p>
   <table style="font-size:.82em;">
     <thead>
-      <tr><th style="width:44%;">Metric family</th><th>Value</th><th>Denominator</th><th>Note</th></tr>
+      <tr><th style="width:40%;">Metric family</th><th>Value</th><th>Denominator</th><th>Note</th></tr>
     </thead>
     <tbody>
-      <tr><td>Abstract screen, development questions (recall / precision)</td><td>92% / 47% and 94% / 34%</td><td>two question groups</td><td>used for tuning, not a held-out result</td></tr>
-      <tr><td>Citations the panel used that we found</td><td><strong>36 / 37</strong></td><td>4 recommendations</td><td>bounds downstream claims</td></tr>
-      <tr><td>Effect within-CI agreement</td><td><strong>4 / 4</strong></td><td>matched effects</td><td>Rec 3.3 only; other published effects could not yet be paired study-to-study</td></tr>
+      <tr><td>Panel's cited studies kept by our screening</td><td><strong>94 / 124</strong></td><td>16 recommendations</td><td>bounds every later claim</td></tr>
+      <tr><td>Panel's cited studies on a full-text reading list</td><td><strong>68 / 124</strong></td><td>16 recommendations</td><td>where most losses happen</td></tr>
+      <tr><td>Recommendation direction agreement</td><td><strong>4 / 5</strong></td><td>clauses</td><td>2 / 3 without clause readings awaiting sign-off</td></tr>
+      <tr><td>Recommendation strength agreement</td><td><strong>4 / 5</strong></td><td>clauses</td><td>Good Practice Statements excluded</td></tr>
+      <tr><td>Certainty agreement (within one level)</td><td><strong>0 / 2</strong></td><td>recommendations</td><td>guideline's own method; ours lower</td></tr>
+      <tr><td>Effect within-CI agreement</td><td><span class="notyet">not yet measured</span></td><td>matched effects</td><td>needs more appraised studies</td></tr>
       <tr><td>Risk-of-bias agreement (κ)</td><td><span class="notyet">not yet measured</span></td><td>per domain + overall</td><td>needs clinician ratings; ours run stricter</td></tr>
-      <tr><td>Certainty agreement (within one level)</td><td><strong>2 / 3</strong></td><td>recommendations</td><td>guideline's own method</td></tr>
-      <tr><td>Recommendation direction agreement</td><td><strong>4 / 6</strong></td><td>clauses</td><td>matched by verb family</td></tr>
-      <tr><td>Recommendation strength agreement</td><td><strong>3 / 6</strong></td><td>clauses</td><td>GPS excluded</td></tr>
-      <tr><td>LLM-as-Judge holistic concordance</td><td><span class="notyet">not yet measured</span></td><td>per question</td><td>robustness only</td></tr>
+      <tr><td>LLM-as-Judge holistic concordance</td><td><span class="notyet">not yet measured</span></td><td>per recommendation</td><td>robustness only</td></tr>
     </tbody>
   </table>
-  <div class="phase-block" style="margin-top:16px; border-left-color:var(--green);">
-    <div class="phase-title" style="color:var(--green);">An earlier single-clause example</div>
-    <div class="phase-body">An illustrative worked example: for <strong>domain 4 (neoadjuvant chemotherapy)</strong>, scored from Ontario 17-10 recommendation 1.5, the pipeline's deterministically derived verb <strong>“should”</strong> matched the guideline's verb. This demonstrates the derivation on one clause — it is <strong>not</strong> a benchmark number.</div>
-  </div>
   <div class="refs">
     <strong>Refs</strong>
     <span title="Manuscript in this repository">Manuscript — Results &amp; Table 1</span>
   </div>
+  <div class="legacy-note">Legacy: earlier results (October to November 2026) came from a route that started from the guideline's own reference library, including a single-clause example for topic domain 4. That route is retired; its numbers are not used here.</div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════
@@ -1912,7 +1895,7 @@
       <tr>
         <td><strong>Question input</strong></td>
         <td class="part">~ Auto-scoped from a clinical question</td>
-        <td class="tick">✓ Clinician-defined, pre-registered PICO</td>
+        <td class="tick">✓ The guideline's own research questions</td>
       </tr>
       <tr>
         <td><strong>Risk of bias</strong></td>
@@ -1922,12 +1905,12 @@
       <tr>
         <td><strong>Meta-analysis</strong></td>
         <td class="cross">✗ Narrative summary</td>
-        <td class="tick">✓ Deterministic DerSimonian–Laird in code</td>
+        <td class="tick">✓ Direction by fixed rule; meta-analysis where the guideline pooled</td>
       </tr>
       <tr>
         <td><strong>Certainty rating</strong></td>
         <td class="part">~ Partial</td>
-        <td class="tick">✓ Rated after pooling, on the guideline's own method</td>
+        <td class="tick">✓ Rated on the guideline's own method</td>
       </tr>
       <tr>
         <td><strong>Recommendation strength</strong></td>
@@ -1942,7 +1925,7 @@
       <tr>
         <td><strong>Anti-leakage</strong></td>
         <td class="cross">✗ Not the focus</td>
-        <td class="tick">✓ Frozen + SHA-256-hashed questions, answer-echo lint</td>
+        <td class="tick">✓ Frozen + SHA-256-hashed questions and rules</td>
       </tr>
       <tr>
         <td><strong>Auditability</strong></td>
@@ -1968,26 +1951,26 @@
     <div>
       <h3 style="color:var(--green); margin-bottom:12px;">✓ What we claim</h3>
       <ul style="gap:6px; display:flex; flex-direction:column;">
-        <li>An auditable pipeline from a pre-registered PICO to a graded recommendation</li>
+        <li>An auditable pipeline from the guideline's own questions to a graded recommendation</li>
         <li>Risk of bias by the official ROBINS-I V2 / RoB 2 signaling-question algorithm</li>
-        <li>Deterministic DerSimonian–Laird synthesis, certainty rated after pooling</li>
+        <li>Synthesis by fixed rules the way the guideline did it, certainty on the guideline's own method</li>
         <li>A deterministic, audit-logged certainty→strength→verb recommendation rule</li>
-        <li>A per-clause, leakage-controlled concordance benchmark on a published surgical guideline</li>
+        <li>A per-clause, leakage-controlled concordance benchmark that re-runs the guideline's own search</li>
         <li>Pipeline + scorer run end-to-end and are tested</li>
       </ul>
     </div>
     <div>
       <h3 style="color:var(--amber); margin-bottom:12px;">⚠ What we do not claim</h3>
       <ul style="gap:6px; display:flex; flex-direction:column;">
-        <li>Not end-to-end from plain language — the PICO questions are clinician-provided</li>
+        <li>Not end-to-end from plain language — the questions are the guideline's own</li>
         <li>Not a question-scoping system — no automated scoping</li>
         <li>Not reproducing patient-values or expert-opinion clauses — these are the measurement ceiling</li>
         <li>Not exceeding the panel — high concordance means the pipeline reproduces expert guidance, it is not superior to it</li>
-        <li>Not yet generalised — one guideline, one surgical domain</li>
+        <li>Not yet generalised — one guideline, one surgical area</li>
       </ul>
       <div class="phase-block" style="margin-top:14px; border-left-color:var(--amber);">
         <div class="phase-title" style="color:var(--amber);">And the honest headline</div>
-        <div class="phase-body">The concordance numbers have not yet been produced. Every result value is a clearly marked placeholder; the domain-4 “should” match is an illustrative worked example, not a benchmark result.</div>
+        <div class="phase-body">First results come from the guideline's own search, re-run on PubMed: 4 of 17 recommendations reached so far. Read them as early signals, not estimates.</div>
       </div>
     </div>
   </div>
@@ -2013,12 +1996,12 @@
       <div class="phase-body">A study the guideline's search strategy does not return cannot be recovered. We report search-coverage gaps and screening errors separately so a miss can be attributed correctly.</div>
     </div>
     <div class="phase-block">
-      <div class="phase-title">One guideline, one domain</div>
+      <div class="phase-title">One guideline, one clinical area</div>
       <div class="phase-body">Validation against a single surgical guideline tests concordance, not generalisation. Breadth across guidelines and specialties — and prospective evaluation where no gold standard exists — is future work.</div>
     </div>
     <div class="phase-block" style="border-left-color:var(--amber);">
       <div class="phase-title" style="color:var(--amber);">Small numbers so far</div>
-      <div class="phase-body">Four of 17 recommendations are scored, so every result is an early signal, not an estimate. Risk-of-bias calibration against clinician ratings, and the remaining 13 recommendations, come next.</div>
+      <div class="phase-body">Four of 17 recommendations have been reached from our own search, so every result is an early signal, not an estimate. Risk-of-bias calibration against clinician ratings, and the remaining 10 recommendations, come next.</div>
     </div>
   </div>
   <div class="refs">
@@ -2032,28 +2015,28 @@
 ══════════════════════════════════════════════════════ -->
 <div class="slide light" id="s22">
   <div class="kicker">Next Steps</div>
-  <h2>From a tested pipeline to reported concordance</h2>
+  <h2>From first results to the full benchmark</h2>
   <div class="roadmap" style="margin-top:8px;">
     <div class="rm-phase">
       <div class="rm-dot rm-p1" style="background:var(--green); color:white;">✓</div>
       <div class="rm-body">
         <div class="rm-title">Built &amp; tested</div>
         <div class="rm-list">
-          Four-stage pipeline (Retrieval &amp; Screening → Appraisal &amp; Synthesis → Recommendation → Evaluation) ·
-          official ROBINS-I V2 / RoB 2 algorithm · deterministic DerSimonian–Laird + certainty after pooling ·
-          certainty→strength→verb rule · decompose-then-verify scorer · anti-leakage protocol.
-          Pipeline and scorer run end-to-end.
+          Five-stage pipeline (search → screen → read &amp; appraise → synthesise → recommend) and a held-out scorer ·
+          the guideline's search re-run on PubMed · official ROBINS-I V2 / RoB 2 algorithm · direction by fixed rule ·
+          quality rated on the guideline's method · fixed recommendation rule · anti-leakage protocol · review app.
+          7 recommendations through the pipeline, 4 reached.
         </div>
       </div>
     </div>
     <div class="rm-phase">
       <div class="rm-dot rm-p2">2</div>
       <div class="rm-body">
-        <div class="rm-title">Run the concordance benchmark</div>
+        <div class="rm-title">Finish the run, with clinicians</div>
         <div class="rm-list">
-          Execute the frozen protocol against the 22 pre-registered PICOs · produce citation P/R/F1, within-CI agreement,
-          risk-of-bias κ, certainty agreement, direction %, strength weighted-κ, and LLM-as-Judge · report the frozen-protocol
-          SHA-256 hash and the Good Practice Statement ceiling · fill every placeholder in Table 1.
+          Run the remaining 10 recommendations from the same search · clinicians sign the clause readings and rate a sample of studies
+          for risk-of-bias calibration · report citation recall, within-CI agreement, risk-of-bias κ, certainty agreement,
+          direction and strength agreement · report the frozen-protocol SHA-256 hash and the Good Practice Statement ceiling.
         </div>
       </div>
     </div>
@@ -2089,19 +2072,19 @@
       <div class="phase-block" style="border-left-color: var(--blue);">
         <div class="phase-title" style="color: var(--blue);">Clinical &amp; methods review</div>
         <div class="phase-body">
-          A clinician sponsor and a methods lead to sanity-check the pre-registered PICOs and the decomposed gold clauses before the run.
+          A clinician sponsor and a methods lead to check the question registry, sign our readings of the panel's clauses, and rate a sample of studies for risk of bias.
         </div>
       </div>
       <div class="phase-block" style="border-left-color: var(--teal);">
         <div class="phase-title" style="color: var(--teal);">Search coverage</div>
         <div class="phase-body">
-          Confirm the translated PubMed query returns the studies the guideline cited, so recall reflects screening — not coverage gaps.
+          Our re-run search and screening keep 94 of the panel's 124 cited studies; review the misses so recall reflects screening, not coverage gaps.
         </div>
       </div>
       <div class="phase-block" style="border-left-color: var(--amber);">
-        <div class="phase-title" style="color: var(--amber);">The concordance run</div>
+        <div class="phase-title" style="color: var(--amber);">The remaining recommendations</div>
         <div class="phase-body">
-          Execute the frozen protocol and fill every placeholder — the single remaining step between a tested pipeline and reported numbers.
+          Run the 10 recommendations not yet reached and report every measure, on the same frozen protocol.
         </div>
       </div>
     </div>
@@ -2109,17 +2092,17 @@
       <div class="phase-block" style="border-left-color: var(--green);">
         <div class="phase-title" style="color: var(--green);">Release package</div>
         <div class="phase-body">
-          The 22 pre-registered questions, the frozen scoring protocol with its SHA-256 hash, the decomposed Ontario 17-10 gold clauses, and the per-clause scoring artifacts — with a data-contamination canary string in every file.
+          The question registry (10 questions, 26 comparisons), the frozen scoring protocol with its SHA-256 hash, the decomposed Ontario 17-10 gold clauses, and the per-clause scoring artifacts — with a data-contamination canary string in every file.
         </div>
       </div>
       <div class="phase-block">
         <div class="phase-title">Reproducibility</div>
         <div class="phase-body">
-          Deterministic modules released so every pooling, certainty, and κ computation can be independently recomputed from the artifacts.
+          Deterministic modules released so every direction count, certainty, and κ computation can be independently recomputed from the artifacts.
         </div>
       </div>
       <div class="quote-block" style="background: rgba(34,197,94,.08); border-left-color: var(--green); color:#223;">
-        The remaining work is small and well-defined: <strong>run the frozen protocol, report the numbers, release the benchmark.</strong>
+        The remaining work is small and well-defined: <strong>finish the run, calibrate with clinicians, release the benchmark.</strong>
       </div>
     </div>
   </div>
@@ -2142,7 +2125,7 @@
     </div>
     <div style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:14px 20px; max-width:210px; text-align:center;">
       <div style="font-size:.75em; color:var(--sky); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px;">Deterministic synthesis</div>
-      <div style="font-size:.8em; color:#8aabcc;">DerSimonian–Laird + certainty after pooling</div>
+      <div style="font-size:.8em; color:#8aabcc;">direction by rule + guideline's quality method</div>
     </div>
     <div style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:14px 20px; max-width:210px; text-align:center;">
       <div style="font-size:.75em; color:var(--sky); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px;">Rule-governed recommendation</div>
@@ -2154,7 +2137,7 @@
     </div>
   </div>
   <div style="font-size:.85em; color:#6090b0; margin-bottom:6px;">Honest status</div>
-  <div style="font-size:1.0em; color:#fcd34d; font-weight:600; margin-bottom:28px;">4 of 17 recommendations scored · clinician calibration next</div>
+  <div style="font-size:1.0em; color:#fcd34d; font-weight:600; margin-bottom:28px;">4 of 17 recommendations reached from the guideline's own search · clinician calibration next</div>
   <div style="font-size:.85em; color:#6090b0; margin-bottom:6px;">Target venue</div>
   <div style="font-size:1.05em; color:var(--sky); font-weight:600;">npj Digital Medicine (Nature portfolio)</div>
   <div class="refs" style="justify-content:center; bottom:46px;">
