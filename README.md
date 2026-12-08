@@ -5,6 +5,7 @@ Slides and research updates from anacodicAI Labs, served with GitHub Pages.
 | Talk | Folder |
 |------|--------|
 | From a clinical question to a graded recommendation | `guideline-evidence-pipeline/` |
+| An AI helper for journal editors | `open-journal-assist/` |
 | AI for retinal thinning in sickle cell disease | `scd-oct-thinning/` |
 
 Each talk is a single self-contained `index.html`. To add one, create a folder
