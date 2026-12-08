@@ -637,6 +637,11 @@
 .qf-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--teal);margin-right:3px;vertical-align:middle}
 .qf-n{margin-left:6px;font-weight:600;color:var(--dark)}
 .qf-tot{font-size:1.5em;font-weight:700;color:var(--navy);border-top:2px solid #cfd8e3;padding-top:2px}
+.qf-mini{grid-template-columns:auto auto auto 1fr;gap:3px 8px;font-size:.68em;margin-top:6px}
+.qf-mini .qf-h{font-size:.85em}
+.qf-mini .qf-q{padding:2px 6px}
+.qf-mini .qf-chip{padding:1px 4px;margin:0 2px 0 0}
+.qf-mini .qf-dot{width:8px;height:8px;margin-right:2px}
 </style>
 </head>
 <body>
@@ -811,21 +816,29 @@
 <div class="slide light" id="d4">
   <div class="kicker">How we check it</div>
   <h2>We compare with the published guideline, one clause at a time, on the guideline's own terms</h2>
-  <div class="d-two" style="margin-top:22px;">
+  <div class="d-two" style="margin-top:14px;">
     <div style="display:flex; flex-direction:column; gap:14px;">
       <div class="d-panel d-panel-blue">
         <div class="d-panel-h">One recommendation, split into clauses</div>
         <div class="d-clause"><span class="d-cl-id">4b</span>"In patients who are suitable candidates for implant reconstruction ..., <b>prepectoral implants should be considered</b> as they have some advantages over dual-plane or other subpectoral reconstructions."</div>
         <div class="d-row3">
-          <div class="d-mini"><b>Direction</b><br>for</div>
-          <div class="d-mini"><b>Strength</b><br>conditional</div>
-          <div class="d-mini"><b>Certainty</b><br>moderate</div>
+          <div class="d-mini"><b>Direction</b> for</div>
+          <div class="d-mini"><b>Strength</b> conditional</div>
+          <div class="d-mini"><b>Certainty</b> moderate</div>
         </div>
       </div>
       <div class="d-panel">
         <div class="d-panel-h">Where the papers come from</div>
-        <div class="d-route"><b>The guideline's own search, re-run.</b> Same strategy, MeSH terms and dates, on PubMed. We never start from the panel's reference list, so the test covers the whole review, including finding the papers.</div>
-        <div class="d-route"><b>Ontario's structure.</b> Its 6 research questions (10 parts), split into 26 comparisons, feeding its 17 recommendations.</div>
+        <div class="d-route"><b>The guideline's own search, re-run</b> on PubMed (same strategy, MeSH terms, dates). We never start from the panel's reference list.</div>
+        <div class="qf-grid qf-mini">
+<div class="qf-h">6 questions</div><div class="qf-h">10 parts</div><div class="qf-h">26 comparisons</div><div class="qf-h">17 recommendations</div>
+<div class="qf-q">Q1 Candidate</div><div><span class="qf-chip qf-part">1</span></div><div class="qf-dots"><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class="qf-n">6</span></div><div><span class="qf-chip qf-rec">1.1</span><span class="qf-chip qf-rec">1.2</span><span class="qf-chip qf-rec">1.3</span><span class="qf-chip qf-rec">1.4</span><span class="qf-chip qf-rec">1.5</span><span class="qf-chip qf-rec">1.6</span></div>
+<div class="qf-q">Q2 Timing</div><div><span class="qf-chip qf-part">2</span></div><div class="qf-dots"><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class="qf-n">3</span></div><div><span class="qf-chip qf-rec">2</span></div>
+<div class="qf-q">Q3 Nipple-sparing</div><div><span class="qf-chip qf-part">3a</span><span class="qf-chip qf-part">3b/c</span></div><div class="qf-dots"><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class="qf-n">7</span></div><div><span class="qf-chip qf-rec">3.1</span><span class="qf-chip qf-rec">3.2</span><span class="qf-chip qf-rec">3.3</span><span class="qf-chip qf-rec">3.4</span><span class="qf-chip qf-rec">3.5</span><span class="qf-chip qf-rec">3.6</span><span class="qf-chip qf-rec">3.7</span></div>
+<div class="qf-q">Q4 Implant plane</div><div><span class="qf-chip qf-part">4</span></div><div class="qf-dots"><span class=qf-dot></span><span class="qf-n">1</span></div><div><span class="qf-chip qf-rec">4</span></div>
+<div class="qf-q">Q5 Matrices</div><div><span class="qf-chip qf-part">5A</span><span class="qf-chip qf-part">5B</span><span class="qf-chip qf-part">5C</span><span class="qf-chip qf-part">5D</span></div><div class="qf-dots"><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class="qf-n">4</span></div><div><span class="qf-chip qf-rec">5</span></div>
+<div class="qf-q">Q6 Fat grafting</div><div><span class="qf-chip qf-part">6</span></div><div class="qf-dots"><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class=qf-dot></span><span class="qf-n">5</span></div><div><span class="qf-chip qf-rec">6</span></div>
+</div>
       </div>
     </div>
     <div style="display:flex; flex-direction:column; gap:14px;">
