@@ -1166,8 +1166,8 @@
         A deterministic certainty → strength → verb rule
       </div>
       <div class="phase-body">
-        The LLM <strong>proposes</strong> a recommendation; a deterministic rule — seeded by certainty and the balance
-        of benefits and harms — <strong>decides</strong> the strength and selects the verb. The full trace is written to an audit log.
+        A fixed rule, seeded by certainty and the balance of benefits and harms, <strong>decides</strong> the direction and
+        strength and selects the verb. No model writes or chooses the recommendation. The full trace is written to an audit log.
       </div>
     </div>
     <div class="phase-block" style="border-left-color: var(--blue);">
@@ -1238,7 +1238,7 @@
     <div class="phase-block" style="border-left-color:#22c55e; margin:0;">
       <div class="phase-title" style="color:#22c55e;">3 · Recommendation</div>
       <div class="phase-body">
-        Deterministic certainty → strength → verb rule (LLM proposes, rule decides).<br>
+        Deterministic certainty → strength → verb rule (no model at this step).<br>
         <span class="tag">artifact</span> certainty→strength→verb trace<br>
         <span class="tag">measure</span> direction %, strength weighted-κ
       </div>
@@ -1475,7 +1475,7 @@
         </div>
         <div class="divider" style="margin:14px 0;"></div>
         <div class="stat-row" style="margin:0;">
-          <div class="stat-box" style="background:white;"><span class="stat-num"><span class="notyet">not yet measured</span></span><span class="stat-label">Within-CI agreement (k of m)</span></div>
+          <div class="stat-box" style="background:white;"><span class="stat-num">4 / 4</span><span class="stat-label">Matched effects inside the guideline's CI (Rec 3.3)</span></div>
           <div class="stat-box" style="background:white;"><span class="stat-num"><span class="notyet">not yet measured</span></span><span class="stat-label">Field-level accuracy (A)</span></div>
         </div>
       </div>
@@ -1665,7 +1665,7 @@
 ══════════════════════════════════════════════════════ -->
 <div class="slide light" id="s13">
   <div class="kicker">Stage 3 — Recommendation</div>
-  <h2>Certainty → strength → verb: the LLM proposes, the rule decides</h2>
+  <h2>Certainty → strength → verb: a fixed rule decides</h2>
   <p style="margin-bottom:18px;">Moving from certainty to a recommendation is where a system could quietly inject a model's opinion. We make it a <strong>deterministic, audit-logged rule</strong> instead.</p>
   <div class="agent-grid" style="grid-template-columns: repeat(3,1fr); margin-bottom:16px;">
     <div class="agent-card">
@@ -1673,8 +1673,8 @@
       <div class="agent-desc">Overall certainty (across critical outcomes) and the balance of benefits and harms from the synthesised evidence.</div>
     </div>
     <div class="agent-card">
-      <div class="agent-role">The LLM proposes</div>
-      <div class="agent-desc">Given the synthesised evidence, the model proposes a recommendation — but does not get to set the strength.</div>
+      <div class="agent-role">No model at this step</div>
+      <div class="agent-desc">The model's work ends at reading the papers. The recommendation is not written or chosen by a model.</div>
     </div>
     <div class="agent-card">
       <div class="agent-role">The rule decides</div>
@@ -1690,7 +1690,7 @@
     </div>
     <div class="agent-card" style="border-color:rgba(34,197,94,.4); background:rgba(34,197,94,.08);">
       <div class="agent-role" style="color:#15803d;">Audit log</div>
-      <div class="agent-desc">Proposed recommendation, certainty, balance inputs, decided strength, and selected verb — all written down so the derivation can be reproduced.</div>
+      <div class="agent-desc">Certainty, balance inputs, decided direction and strength, and selected verb — all written down so the derivation can be reproduced.</div>
     </div>
   </div>
   <div style="text-align:center; font-size:.85em; color:#334;">
@@ -1760,7 +1760,7 @@
     </div>
     <div class="phase-block">
       <div class="phase-title">Effect within-CI agreement</div>
-      <div class="phase-body">Does our extracted effect fall inside the guideline's reported CI? <span class="notyet">not yet measured</span></div>
+      <div class="phase-body">Does our extracted effect fall inside the guideline's reported CI? <strong>4 of 4</strong> matched effects so far, all in Rec 3.3.</div>
     </div>
     <div class="phase-block">
       <div class="phase-title">Recommendation direction agreement</div>
@@ -1870,7 +1870,7 @@
     <tbody>
       <tr><td>Abstract screen, development questions (recall / precision)</td><td>92% / 47% and 94% / 34%</td><td>two question groups</td><td>used for tuning, not a held-out result</td></tr>
       <tr><td>Citations the panel used that we found</td><td><strong>36 / 37</strong></td><td>4 recommendations</td><td>bounds downstream claims</td></tr>
-      <tr><td>Effect within-CI agreement</td><td><span class="notyet">not yet measured</span></td><td>k of m outcomes</td><td>provenance to source cell</td></tr>
+      <tr><td>Effect within-CI agreement</td><td><strong>4 / 4</strong></td><td>matched effects</td><td>Rec 3.3 only; other published effects could not yet be paired study-to-study</td></tr>
       <tr><td>Risk-of-bias agreement (κ)</td><td><span class="notyet">not yet measured</span></td><td>per domain + overall</td><td>needs clinician ratings; ours run stricter</td></tr>
       <tr><td>Certainty agreement (within one level)</td><td><strong>2 / 3</strong></td><td>recommendations</td><td>guideline's own method</td></tr>
       <tr><td>Recommendation direction agreement</td><td><strong>4 / 6</strong></td><td>clauses</td><td>matched by verb family</td></tr>
@@ -2136,7 +2136,7 @@
     </div>
     <div style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:14px 20px; max-width:210px; text-align:center;">
       <div style="font-size:.75em; color:var(--sky); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px;">Rule-governed recommendation</div>
-      <div style="font-size:.8em; color:#8aabcc;">LLM proposes, the rule decides, all logged</div>
+      <div style="font-size:.8em; color:#8aabcc;">a fixed rule decides, all logged</div>
     </div>
     <div style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:14px 20px; max-width:210px; text-align:center;">
       <div style="font-size:.75em; color:var(--sky); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px;">Concordance benchmark</div>
